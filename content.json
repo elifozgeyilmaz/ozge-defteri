@@ -1,11 +1,19 @@
 {
-  "notes": [
-    { "title": "JavaScript temelleri", "file": "notes/javascript-temelleri.md", "date": "2026-12-06" }
-  ],
-  "blog": [
-    { "title": "Merhaba dünya: bu site neden var?", "file": "blog/merhaba-dunya.md", "date": "2026-12-06" }
-  ],
-  "quizzes": [
-    { "title": "JavaScript mini quiz", "file": "quizzes/javascript-quiz.json" }
+  "categories": [
+    { "name": "Machine Learning", "slug": "machine-learning", "items": [] },
+    { "name": "Natural Language Processing", "slug": "nlp", "items": [] },
+    { "name": "Cloud Computing", "slug": "cloud-computing", "items": [] },
+    { "name": "TRUBA", "slug": "truba", "items": [] },
+    {
+      "name": "Blog",
+      "slug": "blog",
+      "items": [
+        { "title": "Merhaba dünya: bu site neden var?", "file": "blog/merhaba-dunya.md", "date": "2026-12-06", "type": "note" }
+      ]
+    },
+    { "name": "Computer Graphics", "slug": "computer-graphics", "items": [] },
+    { "name": "Java, Kotlin ve JavaFX", "slug": "java-kotlin-javafx", "items": [] },
+    { "name": "Test Otomasyon", "slug": "test-otomasyon", "items": [] },
+    { "name": "Gitlab", "slug": "gitlab", "items": [] }
   ]
 }

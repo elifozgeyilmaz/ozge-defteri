@@ -1,23 +1,40 @@
-// Ana sayfa: content.json dosyasını okur ve üç listeyi doldurur.
-// Yeni bir not/quiz/yazı eklediğinde sadece content.json'a bir satır eklemen yeterli.
+// Ana sayfa: content.json dosyasını okur, her kategori için bir menü linki
+// ve bir bölüm (başlık + liste) oluşturur.
+// Yeni bir kategori eklemek için content.json'daki "categories" listesine
+// { "name": ..., "slug": ..., "items": [] } eklemen yeterli.
 
 async function loadHome() {
-  // fetch: tarayıcının bir dosyayı internetten (burada kendi sitemizden) indirme yolu.
   const response = await fetch("content.json");
   const content = await response.json();
 
-  // Notlar ve blog yazıları aynı sayfada (page.html) gösteriliyor.
-  fillList("notes-list", content.notes, (item) => "page.html?file=" + item.file);
-  fillList("blog-list", content.blog, (item) => "page.html?file=" + item.file);
-  // Quizler kendi sayfalarında (quiz.html) çalışıyor.
-  fillList("quizzes-list", content.quizzes, (item) => "quiz.html?file=" + item.file);
+  const nav = document.getElementById("category-nav");
+  const categories = document.getElementById("categories");
+
+  for (const category of content.categories) {
+    const navLink = document.createElement("a");
+    navLink.href = "#" + category.slug;
+    navLink.textContent = category.name;
+    nav.appendChild(navLink);
+
+    const section = document.createElement("section");
+    section.id = category.slug;
+
+    const heading = document.createElement("h2");
+    heading.textContent = category.name;
+    section.appendChild(heading);
+
+    const list = document.createElement("ul");
+    list.className = "list";
+    fillList(list, category.items);
+    section.appendChild(list);
+
+    categories.appendChild(section);
+  }
 }
 
 // Bir <ul> listesini verilen öğelerle doldurur.
-// makeLink: her öğe için hangi adrese gidileceğini söyleyen küçük bir fonksiyon.
-function fillList(listId, items, makeLink) {
-  const list = document.getElementById(listId);
-
+// item.type "quiz" ise quiz.html'e, değilse (not/blog yazısı) page.html'e bağlar.
+function fillList(list, items) {
   if (!items || items.length === 0) {
     list.innerHTML = "<li class='empty'>Henüz bir şey yok.</li>";
     return;
@@ -26,11 +43,11 @@ function fillList(listId, items, makeLink) {
   for (const item of items) {
     const li = document.createElement("li");
     const a = document.createElement("a");
-    a.href = makeLink(item);
+    const target = item.type === "quiz" ? "quiz.html?file=" : "page.html?file=";
+    a.href = target + item.file;
     a.textContent = item.title;
     li.appendChild(a);
 
-    // Tarih varsa başlığın yanına küçük yazıyla ekle.
     if (item.date) {
       const date = document.createElement("span");
       date.className = "date";

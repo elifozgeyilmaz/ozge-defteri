@@ -25,11 +25,14 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   padding: 1rem 1.5rem;
   border-bottom: 1px solid var(--border);
 }
 .logo { font-weight: 700; color: var(--text); text-decoration: none; }
-nav a { margin-left: 1rem; color: var(--accent); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+nav a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
 nav a:hover { text-decoration: underline; }
 
 /* İçerik ortada, okunabilir genişlikte */

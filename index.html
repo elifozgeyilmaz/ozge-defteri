@@ -9,32 +9,14 @@
 <body>
   <header>
     <a href="index.html" class="logo">Özge'nin defteri</a>
-    <nav>
-      <a href="#notes">Notlar</a>
-      <a href="#quizzes">Quizler</a>
-      <a href="#blog">Blog</a>
-    </nav>
+    <nav id="category-nav"></nav>
   </header>
 
   <main>
     <p class="intro">Notlarım, kendi hazırladığım quizler ve ara sıra yazdığım yazılar.</p>
 
-    <!-- Bu üç bölümün içi boş. js/home.js, content.json dosyasını okuyup
-         listeleri buraya dolduruyor. -->
-    <section id="notes">
-      <h2>Notlar</h2>
-      <ul class="list" id="notes-list"></ul>
-    </section>
-
-    <section id="quizzes">
-      <h2>Quizler</h2>
-      <ul class="list" id="quizzes-list"></ul>
-    </section>
-
-    <section id="blog">
-      <h2>Blog</h2>
-      <ul class="list" id="blog-list"></ul>
-    </section>
+    <!-- Kategori bölümleri js/home.js tarafından content.json'dan doldurulur. -->
+    <div id="categories"></div>
   </main>
 
   <script src="js/home.js"></script>

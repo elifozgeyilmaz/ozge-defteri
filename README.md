@@ -6,13 +6,13 @@ Sadece **HTML + CSS + JavaScript**. Framework yok, build adımı yok, sunucu kod
 ## Klasör yapısı
 
 ```
-index.html          Ana sayfa (notlar, quizler, blog listesi)
+index.html          Ana sayfa (kategoriler ve içindeki listeler)
 page.html           Bir notu ya da blog yazısını gösteren sayfa
 quiz.html           Bir quizi çalıştıran sayfa
-content.json        Sitedeki her şeyin listesi (ana sayfa buradan okur)
+content.json        Kategorilerin ve her kategorideki öğelerin listesi (ana sayfa buradan okur)
 
 css/style.css       Tüm stiller
-js/home.js          content.json'u okuyup ana sayfadaki listeleri doldurur
+js/home.js          content.json'u okuyup ana sayfadaki menüyü ve kategori bölümlerini oluşturur
 js/page.js          Markdown dosyasını indirir, HTML'e çevirip gösterir
 js/quiz.js          Quiz JSON'unu okur, soruları çizer, puanlar
 
@@ -21,9 +21,16 @@ blog/               Blog yazıları (.md)
 quizzes/            Quizler (.json)
 ```
 
+## Kategoriler
+
+Ana sayfa `content.json`'daki `categories` listesinden oluşuyor. Şu an şu kategoriler var:
+Machine Learning, Natural Language Processing, Cloud Computing, TRUBA, Blog, Computer Graphics,
+Java/Kotlin/JavaFX, Test Otomasyon, Gitlab.
+
 ## Nasıl çalışıyor?
 
-1. `index.html` açılınca `js/home.js`, `content.json` dosyasını indirir ve listeleri oluşturur.
+1. `index.html` açılınca `js/home.js`, `content.json` dosyasını indirir; her kategori için üstte bir
+   menü linki, altta da başlık + liste olan bir bölüm oluşturur.
 2. Bir nota tıklayınca `page.html?file=notes/xxx.md` açılır. `js/page.js` o dosyayı indirir
    ve [marked](https://marked.js.org) kütüphanesiyle Markdown'ı HTML'e çevirir.
 3. Bir quize tıklayınca `quiz.html?file=quizzes/xxx.json` açılır. `js/quiz.js` soruları çizer.
@@ -31,16 +38,24 @@ quizzes/            Quizler (.json)
 Tarayıcı klasördeki dosyaları kendisi listeleyemediği için `content.json` var:
 yeni bir şey eklediğinde oraya da bir satır eklemen gerekiyor.
 
+## Yeni kategori eklemek
+
+`content.json` içindeki `categories` listesine ekle:
+```json
+{ "name": "Yeni Kategori", "slug": "yeni-kategori", "items": [] }
+```
+`slug` sadece küçük harf, rakam ve `-` içermeli (menüdeki linkte ve bölüm id'sinde kullanılıyor).
+
 ## Yeni not eklemek
 
 1. `notes/` içine bir dosya oluştur, örneğin `notes/veri-yapilari.md`.
    Dosya adında Türkçe karakter ve boşluk kullanma (harf, rakam, `-`, `_`).
-2. `content.json` içindeki `notes` listesine ekle:
+2. İlgili kategorinin `items` listesine ekle (not ve blog yazıları için `type` yazmana gerek yok):
    ```json
    { "title": "Veri yapıları", "file": "notes/veri-yapilari.md", "date": "2026-12-07" }
    ```
 
-Blog yazısı da aynısı, sadece `blog/` klasörü ve `blog` listesi.
+Blog yazısı da aynısı, sadece `blog/` klasörüne koy ve `Blog` kategorisinin `items` listesine ekle.
 
 ## Yeni quiz eklemek
 
@@ -59,9 +74,9 @@ Blog yazısı da aynısı, sadece `blog/` klasörü ve `blog` listesi.
    }
    ```
    `answer` doğru şıkkın **sırası**, 0'dan başlar (yukarıda `1` = "B şıkkı").
-2. `content.json` içindeki `quizzes` listesine ekle:
+2. İlgili kategorinin `items` listesine ekle, `"type": "quiz"` ekleyerek (quiz.html'e yönlensin diye):
    ```json
-   { "title": "Quiz başlığı", "file": "quizzes/dosya-adi.json" }
+   { "title": "Quiz başlığı", "file": "quizzes/dosya-adi.json", "type": "quiz" }
    ```
 
 ## Bilgisayarında denemek
