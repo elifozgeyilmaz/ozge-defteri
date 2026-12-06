@@ -1,0 +1,22 @@
+{
+  "title": "JavaScript mini quiz",
+  "questions": [
+    {
+      "question": "Değeri sonradan değişmeyecek bir değişken için hangisini kullanırsın?",
+      "options": ["var", "let", "const"],
+      "answer": 2,
+      "explanation": "const ile tanımlanan değişkene yeniden değer atanamaz."
+    },
+    {
+      "question": "typeof [] ifadesinin sonucu nedir?",
+      "options": ["\"array\"", "\"object\"", "\"list\""],
+      "answer": 1,
+      "explanation": "JavaScript'te diziler de birer object'tir. Dizi olup olmadığını Array.isArray() ile anlarsın."
+    },
+    {
+      "question": "Hangisi bir dosyayı tarayıcıdan indirmek için kullanılır?",
+      "options": ["fetch()", "download()", "get()"],
+      "answer": 0
+    }
+  ]
+}

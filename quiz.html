@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Özge'nin defteri</a>
+    <nav><a href="index.html">← Ana sayfa</a></nav>
+  </header>
+
+  <main>
+    <!-- Örnek adres: quiz.html?file=quizzes/javascript-quiz.json -->
+    <h1 id="quiz-title">Yükleniyor...</h1>
+    <form id="quiz-form"></form>
+    <div class="quiz-actions">
+      <button id="check-btn" type="button">Cevapları kontrol et</button>
+      <button id="reset-btn" type="button" class="secondary">Baştan başla</button>
+    </div>
+    <p id="score"></p>
+  </main>
+
+  <script src="js/quiz.js"></script>
+</body>
+</html>

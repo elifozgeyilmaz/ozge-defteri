@@ -1,0 +1,84 @@
+/* Tüm sitenin tek stil dosyası. Renkleri değiştirmek için sadece :root'u düzenle. */
+
+:root {
+  --bg: #fdfcf9;
+  --text: #2b2b2b;
+  --muted: #777;
+  --accent: #6b4fbb;
+  --border: #e5e2da;
+  --correct: #e6f4ea;
+  --wrong: #fce8e6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+/* Üst menü */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.logo { font-weight: 700; color: var(--text); text-decoration: none; }
+nav a { margin-left: 1rem; color: var(--accent); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+/* İçerik ortada, okunabilir genişlikte */
+main { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
+.intro { color: var(--muted); }
+section { margin-top: 2rem; }
+
+/* Ana sayfa listeleri */
+.list { list-style: none; padding: 0; }
+.list li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.list a { color: var(--accent); text-decoration: none; }
+.list a:hover { text-decoration: underline; }
+.date { color: var(--muted); font-size: 0.85rem; margin-left: 0.75rem; }
+.empty { color: var(--muted); }
+
+/* Markdown'dan gelen içerik */
+.markdown pre {
+  background: #f3f1ec;
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.markdown code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+.markdown img { max-width: 100%; }
+.markdown blockquote { border-left: 3px solid var(--accent); margin: 0; padding-left: 1rem; color: var(--muted); }
+
+/* Quiz */
+.question {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.question legend { font-weight: 600; padding: 0 0.25rem; }
+.question label { display: block; padding: 0.25rem 0; cursor: pointer; }
+.question.correct { background: var(--correct); }
+.question.wrong { background: var(--wrong); }
+.explanation { margin: 0.5rem 0 0; font-size: 0.95rem; }
+.hidden { display: none; }
+
+.quiz-actions { display: flex; gap: 0.5rem; }
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+#score { font-size: 1.2rem; font-weight: 700; }

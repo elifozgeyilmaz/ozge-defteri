@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Özge'nin defteri</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Özge'nin defteri</a>
+    <nav>
+      <a href="#notes">Notlar</a>
+      <a href="#quizzes">Quizler</a>
+      <a href="#blog">Blog</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="intro">Notlarım, kendi hazırladığım quizler ve ara sıra yazdığım yazılar.</p>
+
+    <!-- Bu üç bölümün içi boş. js/home.js, content.json dosyasını okuyup
+         listeleri buraya dolduruyor. -->
+    <section id="notes">
+      <h2>Notlar</h2>
+      <ul class="list" id="notes-list"></ul>
+    </section>
+
+    <section id="quizzes">
+      <h2>Quizler</h2>
+      <ul class="list" id="quizzes-list"></ul>
+    </section>
+
+    <section id="blog">
+      <h2>Blog</h2>
+      <ul class="list" id="blog-list"></ul>
+    </section>
+  </main>
+
+  <script src="js/home.js"></script>
+</body>
+</html>
