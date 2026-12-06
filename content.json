@@ -1,7 +1,13 @@
 {
   "categories": [
     { "name": "Machine Learning", "slug": "machine-learning", "items": [] },
-    { "name": "Natural Language Processing", "slug": "nlp", "items": [] },
+    {
+      "name": "Natural Language Processing",
+      "slug": "nlp",
+      "items": [
+        { "title": "Transformers: Eğitim, maske ve attention", "file": "notes/transformers.md", "date": "2026-12-06", "type": "note" }
+      ]
+    },
     { "name": "Cloud Computing", "slug": "cloud-computing", "items": [] },
     { "name": "TRUBA", "slug": "truba", "items": [] },
     {
