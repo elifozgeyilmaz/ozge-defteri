@@ -5,7 +5,8 @@
       "name": "Natural Language Processing",
       "slug": "nlp",
       "items": [
-        { "title": "Transformers: Eğitim, maske ve attention", "file": "notes/transformers.md", "date": "2026-12-06", "type": "note" }
+        { "title": "Transformers: Eğitim, maske ve attention", "file": "notes/transformers.md", "date": "2026-12-06", "type": "note" },
+        { "title": "Transformerlar ile ilgili ilk öğrenirken yanlış anladığım kısımlar", "file": "notes/transformer-yanlis-anlama.md", "date": "2026-12-06", "type": "note" }
       ]
     },
     { "name": "Cloud Computing", "slug": "cloud-computing", "items": [] },
