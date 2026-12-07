@@ -1,0 +1,41 @@
+{
+  "title": "Kotlin OOP ve Koleksiyonlar quiz",
+  "questions": [
+    {
+      "question": "data class kullanmanın en büyük avantajı nedir?",
+      "options": ["Sadece performans artışı sağlar", "equals(), hashCode(), toString() ve copy() otomatik üretilir", "Interface implement etmeyi yasaklar", "Sadece companion object içerebilir"],
+      "answer": 1,
+      "explanation": "data class, değer taşıyan sınıflar için kalıp kod (boilerplate) yazmanı engeller: equals/hashCode/toString/copy ve destructuring otomatik gelir."
+    },
+    {
+      "question": "Kotlin'de bir sınıfın tek örneği (singleton) nasıl tanımlanır?",
+      "options": ["class ... { static instance }", "object Ayarlar { ... }", "singleton class Ayarlar", "val Ayarlar = Class()"],
+      "answer": 1,
+      "explanation": "object anahtar kelimesiyle tanımlanan bir yapı, programda tek bir örneği olan (singleton) bir sınıftır, ekstra kod yazmana gerek kalmaz."
+    },
+    {
+      "question": "companion object'in tipik kullanım amacı nedir?",
+      "options": ["Her örnek için farklı bir değer tutmak", "Java'daki static üye/metotlara en yakın karşılığı sağlamak (sınıfa bağlı, örneğe bağlı olmayan üyeler)", "Sadece private alanlar tanımlamak için kullanılır", "Interface'leri implement etmeyi engeller"],
+      "answer": 1,
+      "explanation": "Kotlin'de doğrudan static yoktur; sınıfa ait (örneğe değil) üye/metotlar için companion object kullanılır, örn. factory metotları."
+    },
+    {
+      "question": "sealed class'ın when ile kullanımındaki asıl faydası nedir?",
+      "options": ["Daha hızlı çalışmasını sağlar", "Tüm alt tipler bilindiği için derleyici when'in tüm durumları kapsadığını (exhaustive) kontrol edebilir, else'e gerek kalmaz", "Sadece bir alt sınıfa izin verir", "Null kontrolünü otomatik yapar"],
+      "answer": 1,
+      "explanation": "sealed class'ın tüm alt tipleri derleme zamanında bilinir, bu yüzden when bloğu tüm alt tipleri kapsadığında derleyici bunu garanti eder — yeni bir alt tip eklenip unutulursa derleme hatası alırsın."
+    },
+    {
+      "question": "listOf(1,2,3).filter { it > 1 }.map { it * 2 } ifadesinin sonucu nedir?",
+      "options": ["[2, 4, 6]", "[4, 6]", "[2, 3]", "[1, 2, 3]"],
+      "answer": 1,
+      "explanation": "filter önce 1'den büyük olanları seçer: [2, 3]; map her birini 2 ile çarpar: [4, 6]."
+    },
+    {
+      "question": "Scope function'lardan apply'ın en tipik kullanım amacı nedir?",
+      "options": ["Bir nesneyi yapılandırıp (configure) yine kendisini (this) döndürmek", "Null kontrolü yapmak için", "Yeni bir thread başlatmak için", "Sadece exception yakalamak için"],
+      "answer": 0,
+      "explanation": "apply, bloğun içinde this ile nesnenin kendisine erişip onu yapılandırmanı sağlar ve sonunda nesnenin kendisini (receiver'ı) döner — genelde nesne oluşturup ayarlarken kullanılır."
+    }
+  ]
+}

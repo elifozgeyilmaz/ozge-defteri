@@ -1,0 +1,41 @@
+{
+  "title": "JUnit ve Selenium quiz",
+  "questions": [
+    {
+      "question": "JUnit 5'te bir test metodunu işaretlemek için hangi anotasyon kullanılır?",
+      "options": ["@Test", "@UnitTest", "@Check", "@Run"],
+      "answer": 0,
+      "explanation": "@Test anotasyonu, bir metodun JUnit tarafından test olarak çalıştırılacağını belirtir."
+    },
+    {
+      "question": "@BeforeEach anotasyonlu bir metot ne zaman çalışır?",
+      "options": ["Tüm test sınıfından önce bir kere", "Sınıftaki her test metodundan önce, her biri için bir kere", "Sadece ilk testten önce", "Test sınıfı bittikten sonra"],
+      "answer": 1,
+      "explanation": "@BeforeEach, test sınıfındaki her bir @Test metodundan hemen önce çalışır — genelde her test için temiz bir başlangıç durumu (fixture) kurmak için kullanılır."
+    },
+    {
+      "question": "AAA (Arrange-Act-Assert) deseni bir testi nasıl yapılandırır?",
+      "options": ["Önce assert, sonra act, sonra arrange", "Önce gerekli veri/nesneleri hazırla (arrange), sonra test edilecek davranışı çalıştır (act), sonra sonucu doğrula (assert)", "Sadece assert bloğu yeterlidir", "Her testte sadece bir tane assert olabilir kuralını zorunlu kılar"],
+      "answer": 1,
+      "explanation": "AAA deseni testleri okunabilir ve tutarlı tutar: önce ortam hazırlanır (arrange), sonra gerçek işlem tetiklenir (act), sonra sonuç kontrol edilir (assert)."
+    },
+    {
+      "question": "Selenium'da Thread.sleep(5000) yerine neden explicit wait (örn. WebDriverWait) kullanılması önerilir?",
+      "options": ["Thread.sleep daha hızlıdır", "Explicit wait, koşul gerçekleşir gerçekleşmez devam eder; sabit sleep ise gereğinden uzun bekleyebilir ya da yetersiz kalıp testi flaky yapabilir", "İkisi arasında fark yoktur", "Thread.sleep tarayıcıyı kapatır"],
+      "answer": 1,
+      "explanation": "Thread.sleep sabit bir süre bekler: yavaş bir ortamda yetersiz kalıp testi flaky yapabilir, hızlı bir ortamda da gereksiz yere testi yavaşlatır. WebDriverWait + ExpectedConditions belirli bir koşulu (örn. element görünür olana kadar) bekler ve koşul gerçekleşince hemen devam eder."
+    },
+    {
+      "question": "Page Object Model (POM) deseninin amacı nedir?",
+      "options": ["Her test metodunda element seçicilerini (selector) tekrar tekrar yazmak", "Her sayfanın elemanlarını ve o sayfadaki aksiyonları ayrı bir sınıfta toplayıp test kodunu sayfa detaylarından (selector'lardan) soyutlamak", "Sadece veritabanı testlerinde kullanılır", "Testleri paralel çalıştırmak için zorunludur"],
+      "answer": 1,
+      "explanation": "POM'da her sayfa için elemanları ve o sayfada yapılabilecek aksiyonları içeren bir sınıf yazılır; test kodu bu sınıfı kullanır. Böylece bir selector değiştiğinde tek bir yerden (page class'tan) güncelleme yapılır, testlerin kendisi değişmez."
+    },
+    {
+      "question": "Selenium'da xpath selector kullanımıyla ilgili hangisi doğrudur?",
+      "options": ["Her zaman id veya css selector'dan daha sağlamdır", "Genelde id/css selector'a göre daha kırılgandır (sayfa yapısı değişince kolay bozulur), özellikle mutlak (absolute) xpath'ler", "Sadece mobil testlerde kullanılabilir", "xpath kullanmak performans sorunlarını tamamen ortadan kaldırır"],
+      "answer": 1,
+      "explanation": "Özellikle mutlak/konuma bağlı xpath ifadeleri (örn. /html/body/div[2]/div[1]/button) sayfa yapısındaki küçük bir değişiklikte kolayca bozulur. Mümkünse id veya stabil css selector, gerekirse göreceli (relative) ve anlamlı xpath tercih edilmeli."
+    }
+  ]
+}

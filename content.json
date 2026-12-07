@@ -19,8 +19,33 @@
       ]
     },
     { "name": "Computer Graphics", "slug": "computer-graphics", "items": [] },
-    { "name": "Java, Kotlin ve JavaFX", "slug": "java-kotlin-javafx", "items": [] },
-    { "name": "Test Otomasyon", "slug": "test-otomasyon", "items": [] },
+    {
+      "name": "Java, Kotlin ve JavaFX",
+      "slug": "java-kotlin-javafx",
+      "items": [
+        { "title": "Kotlin Temelleri: Değişkenler, Null Safety ve Kontrol Akışı", "file": "notes/kotlin-temelleri.md", "date": "2026-12-07", "type": "note" },
+        { "title": "Kotlin'de OOP: Sınıflar, Data Class, Interface ve Sealed Class", "file": "notes/kotlin-oop.md", "date": "2026-12-07", "type": "note" },
+        { "title": "Kotlin Koleksiyonları ve Fonksiyonel Programlama (Lambda, Higher-Order Functions)", "file": "notes/kotlin-koleksiyonlar-fonksiyonel.md", "date": "2026-12-07", "type": "note" },
+        { "title": "Kotlin Temelleri quiz", "file": "quizzes/kotlin-temelleri-quiz.json", "type": "quiz" },
+        { "title": "Kotlin OOP ve Koleksiyonlar quiz", "file": "quizzes/kotlin-oop-koleksiyonlar-quiz.json", "type": "quiz" },
+        { "title": "JavaFX Temelleri: Stage, Scene ve Layout'lar", "file": "notes/javafx-temelleri.md", "date": "2026-12-07", "type": "note" },
+        { "title": "JavaFX'te Event Handling, FXML ve Scene Builder", "file": "notes/javafx-fxml-event.md", "date": "2026-12-07", "type": "note" },
+        { "title": "Kotlin + JavaFX ile Mini Proje: Basit Bir Masaüstü Uygulaması", "file": "notes/kotlin-javafx-mini-proje.md", "date": "2026-12-07", "type": "note" },
+        { "title": "JavaFX quiz", "file": "quizzes/javafx-quiz.json", "type": "quiz" }
+      ]
+    },
+    {
+      "name": "Test Otomasyon",
+      "slug": "test-otomasyon",
+      "items": [
+        { "title": "Test Otomasyonu Nedir? Manuel Teste Göre Farkları ve Test Piramidi", "file": "notes/test-otomasyon-nedir.md", "date": "2026-12-07", "type": "note" },
+        { "title": "Test Otomasyonu Temelleri quiz", "file": "quizzes/test-otomasyon-temelleri-quiz.json", "type": "quiz" },
+        { "title": "JUnit ile Unit Test Yazmak", "file": "notes/junit-ile-unit-test.md", "date": "2026-12-07", "type": "note" },
+        { "title": "Selenium ile Web UI Test Otomasyonu", "file": "notes/selenium-web-test.md", "date": "2026-12-07", "type": "note" },
+        { "title": "JUnit ve Selenium quiz", "file": "quizzes/junit-selenium-quiz.json", "type": "quiz" },
+        { "title": "Test Otomasyonunda İyi Pratikler: Page Object Model ve CI/CD", "file": "notes/test-otomasyon-iyi-pratikler.md", "date": "2026-12-07", "type": "note" }
+      ]
+    },
     { "name": "Gitlab", "slug": "gitlab", "items": [] }
   ]
 }

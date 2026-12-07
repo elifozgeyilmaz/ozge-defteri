@@ -13,7 +13,8 @@ content.json        Kategorilerin ve her kategorideki öğelerin listesi (ana sa
 
 css/style.css       Tüm stiller
 js/home.js          content.json'u okuyup ana sayfadaki menüyü ve kategori bölümlerini oluşturur
-js/page.js          Markdown dosyasını indirir, HTML'e çevirip gösterir
+js/page.js          Markdown dosyasını indirir, HTML'e çevirip gösterir; içindeki mermaid
+                    kod bloklarını da mindmap/diyagram olarak çizer
 js/quiz.js          Quiz JSON'unu okur, soruları çizer, puanlar
 
 notes/              Notlar (.md)

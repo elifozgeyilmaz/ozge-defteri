@@ -1,0 +1,41 @@
+{
+  "title": "JavaFX quiz",
+  "questions": [
+    {
+      "question": "Bir JavaFX uygulamasında Stage, Scene ve Node arasındaki ilişki nedir?",
+      "options": ["Hepsi aynı şeydir, birbirinin yerine kullanılabilir", "Stage pencereyi temsil eder, bir Scene içerir; Scene de bir Node (UI eleman) ağacı içerir", "Node pencereyi temsil eder, Stage sadece bir buton türüdür", "Scene, Stage'in alt sınıfıdır"],
+      "answer": 1,
+      "explanation": "Stage = pencere, Scene = o pencerenin içeriğinin kapsayıcısı, Node = Scene içindeki her UI öğesi (Button, Label, layout'lar da birer Node'dur)."
+    },
+    {
+      "question": "Birden çok elemanı yatayda yan yana dizmek için en doğal layout hangisidir?",
+      "options": ["VBox", "HBox", "StackPane", "BorderPane"],
+      "answer": 1,
+      "explanation": "HBox (horizontal box) elemanları yatay sırada dizer; VBox ise dikey sırada dizer."
+    },
+    {
+      "question": "Bir butona tıklanınca çalışacak kodu bağlamak için hangisi kullanılır?",
+      "options": ["button.onClick { ... }", "button.setOnAction { event -> ... }", "button.addEventListener(\"click\", ...)", "button.whenPressed(...)"],
+      "answer": 1,
+      "explanation": "JavaFX'te event handling setOnAction (veya genel olarak setOnXxx metotları) ile yapılır; Kotlin'de bu bir lambda olarak yazılabilir."
+    },
+    {
+      "question": "FXML kullanmanın temel amacı nedir?",
+      "options": ["Uygulamayı daha hızlı çalıştırmak", "UI tasarımını (görünüm) kod mantığından ayırmak, Scene Builder gibi görsel araçlarla düzenlenebilir hale getirmek", "Sadece CSS dosyalarını değiştirmek", "JavaFX'i Android'de çalıştırmak"],
+      "answer": 1,
+      "explanation": "FXML, arayüzü XML olarak tanımlayıp kod (controller) tarafından ayrı tutmayı sağlar — tasarım ve mantık birbirinden ayrışır."
+    },
+    {
+      "question": "Bir FXML dosyasındaki bir elemanı Kotlin controller sınıfında kullanmak için ne yapılır?",
+      "options": ["Elemanın fx:id'si ile eşleşen bir alanı @FXML ile işaretlemek", "Elemanı global bir değişkene atamak", "FXML dosyasını yeniden derlemek", "Hiçbir şey, otomatik olarak erişilir"],
+      "answer": 0,
+      "explanation": "FXML'deki fx:id değeriyle aynı isimde, @FXML anotasyonlu bir alan tanımlarsın; FXMLLoader bunu otomatik olarak bağlar (inject eder)."
+    },
+    {
+      "question": "JavaFX'te UI güncellemelerinin (örn. bir Label'in textini değiştirmek) hangi kuralı vardır?",
+      "options": ["Herhangi bir thread'den yapılabilir, fark etmez", "UI güncellemeleri JavaFX Application Thread üzerinde yapılmalıdır (başka thread'den gerekiyorsa Platform.runLater kullanılır)", "Sadece main fonksiyonunda yapılabilir", "UI hiçbir zaman çalışma sırasında güncellenemez"],
+      "answer": 1,
+      "explanation": "Swing'deki Event Dispatch Thread kuralına benzer şekilde, JavaFX'te de UI'yı sadece JavaFX Application Thread'den güncelleyebilirsin; arka plan thread'inden güncelleme gerekiyorsa Platform.runLater { ... } kullanılır."
+    }
+  ]
+}

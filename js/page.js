@@ -26,6 +26,26 @@ async function loadPage() {
   // Sekme başlığını yazının ilk başlığı yap.
   const firstHeading = box.querySelector("h1");
   if (firstHeading) document.title = firstHeading.textContent;
+
+  renderMindmaps(box);
+}
+
+// ```mermaid kod bloklarını mindmap/diyagram olarak çizer.
+// marked bunları <pre><code class="language-mermaid"> olarak yazıyor,
+// mermaid.js de bir diyagramı <div class="mermaid"> içindeki metinden bekliyor.
+function renderMindmaps(box) {
+  const blocks = box.querySelectorAll("code.language-mermaid");
+  if (blocks.length === 0) return;
+
+  blocks.forEach((code) => {
+    const div = document.createElement("div");
+    div.className = "mermaid";
+    div.textContent = code.textContent;
+    code.closest("pre").replaceWith(div);
+  });
+
+  mermaid.initialize({ startOnLoad: false });
+  mermaid.run({ nodes: box.querySelectorAll(".mermaid") });
 }
 
 loadPage();

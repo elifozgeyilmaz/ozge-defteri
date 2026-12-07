@@ -1,0 +1,41 @@
+{
+  "title": "Kotlin Temelleri quiz",
+  "questions": [
+    {
+      "question": "val ile tanımlanan bir değişken için ne doğrudur?",
+      "options": ["Sonradan başka bir değer atanabilir", "Referansı değiştirilemez (read-only), ama işaret ettiği nesnenin içeriği değişebilir", "Her zaman null olabilir", "Sadece fonksiyon içinde kullanılabilir"],
+      "answer": 1,
+      "explanation": "val, Java'daki final gibi düşünülebilir: referans sabittir, ama örneğin val list = mutableListOf(1) dersen list'in içeriğini değiştirebilirsin, sadece list'e yeni bir liste atayamazsın."
+    },
+    {
+      "question": "Kotlin'de nullable bir tip nasıl tanımlanır?",
+      "options": ["String? isim", "String isim = null", "nullable String isim", "String isim ?= null"],
+      "answer": 0,
+      "explanation": "Tipin sonuna ? eklemek o değişkenin null olabileceğini derleyiciye bildirir. ? olmayan tipler null kabul etmez."
+    },
+    {
+      "question": "isim?.length ifadesi ne anlama gelir?",
+      "options": ["isim null ise programı çökertir", "isim null değilse length'i döner, null ise sonucu null olur (safe call)", "isim'i zorla null yapar", "length property'sini her zaman çalıştırır"],
+      "answer": 1,
+      "explanation": "?. safe call operatörüdür: solundaki değer null ise zincirin tamamı null döner, exception fırlatmaz."
+    },
+    {
+      "question": "isim!!.length ifadesi ne yapar?",
+      "options": ["isim null ise length'i 0 döner", "isim null ise NullPointerException fırlatır, değilse normal length döner", "Derleme hatası verir", "isim'i otomatik olarak boş string yapar"],
+      "answer": 1,
+      "explanation": "!! (not-null assertion) 'bunun null olmadığına eminim' demektir. Haklıysan sorun yok, değilsen klasik NPE alırsın. Mümkünse ?. veya ?: tercih edilmeli."
+    },
+    {
+      "question": "Kotlin'de when ifadesi için hangisi yanlıştır?",
+      "options": ["when bir ifade olarak kullanılıp bir değer dönebilir", "Java'daki switch'in daha güçlü bir benzeridir", "break yazmak zorunludur, yoksa bir sonraki branch'e devam eder (fall-through)", "sealed class ile kullanıldığında else branch'ine gerek kalmayabilir"],
+      "answer": 2,
+      "explanation": "Kotlin'de when branch'leri Java'nın switch'i gibi fall-through yapmaz; her branch kendi içinde biter, break gerekmez."
+    },
+    {
+      "question": "fun topla(a: Int, b: Int = 10): Int = a + b fonksiyonu için topla(5) çağrısı ne döner?",
+      "options": ["Derleme hatası, çünkü iki parametre de zorunludur", "15", "5", "NullPointerException"],
+      "answer": 1,
+      "explanation": "b parametresinin default değeri 10'dur, verilmezse otomatik kullanılır: 5 + 10 = 15."
+    }
+  ]
+}

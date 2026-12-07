@@ -1,0 +1,35 @@
+{
+  "title": "Test Otomasyonu Temelleri quiz",
+  "questions": [
+    {
+      "question": "Test piramidinde en altta (ve en çok sayıda) hangi test türü olmalıdır?",
+      "options": ["E2E (uçtan uca) testler", "Unit (birim) testler", "Manuel testler", "Yük (performance) testleri"],
+      "answer": 1,
+      "explanation": "Unit testler hızlı, ucuz ve izole olduğu için piramidin tabanını oluşturur ve en çok sayıda olmaları beklenir; E2E testler yukarı doğru azalır çünkü daha yavaş ve daha pahalıdır."
+    },
+    {
+      "question": "E2E testlerin unit testlere göre dezavantajı genelde nedir?",
+      "options": ["Daha ucuzdur ve her zaman tercih edilmelidir", "Daha yavaş çalışırlar, daha kırılgandır (flaky) ve hata ayıklamaları daha zordur", "Hiç bakım gerektirmezler", "Sadece mobil uygulamalarda kullanılabilirler"],
+      "answer": 1,
+      "explanation": "E2E testler gerçek sistemin tamamını (UI, backend, veritabanı vb.) kullandığı için daha yavaş, ortam değişikliklerine karşı daha hassas (flaky) ve bir hatanın kök nedenini bulmak daha zordur."
+    },
+    {
+      "question": "'Flaky test' ne anlama gelir?",
+      "options": ["Her zaman başarısız olan bir test", "Kodda hiç değişiklik olmamasına rağmen bazen geçen bazen başarısız olan, güvenilmez bir test", "Çok hızlı çalışan bir test", "Sadece CI'da çalışabilen test"],
+      "answer": 1,
+      "explanation": "Flaky test, aynı kod ve aynı koşullarda bazen geçip bazen başarısız olan testtir; genelde zamanlama/bekleme sorunları veya testler arası paylaşılan state yüzünden olur."
+    },
+    {
+      "question": "Mock ve stub arasındaki temel fark nedir?",
+      "options": ["İkisi de tamamen aynı şeydir", "Stub sabit/önceden tanımlı cevaplar döner; mock ayrıca çağrıldığını/nasıl çağrıldığını doğrulamak (verify) için kullanılır", "Mock sadece veritabanı testlerinde kullanılır", "Stub, gerçek bir servise bağlanır"],
+      "answer": 1,
+      "explanation": "Stub, bir bağımlılığın yerine geçip sabit cevaplar döndürür. Mock da benzer şekilde sahte davranış sağlar, ama ayrıca 'bu metot gerçekten çağrıldı mı, kaç kere, hangi parametrelerle' gibi davranışı doğrulamak için kullanılır."
+    },
+    {
+      "question": "Bir test otomasyon projesinde CI (Continuous Integration) entegrasyonunun amacı nedir?",
+      "options": ["Testleri sadece geliştirici isteyince manuel çalıştırmak", "Her push/PR'da testleri otomatik çalıştırıp hataları erken yakalamak", "Testleri yavaşlatmak için eklenen bir adım", "Sadece production ortamında çalışır"],
+      "answer": 1,
+      "explanation": "CI pipeline'ına bağlanan testler her kod değişikliğinde otomatik çalışır, böylece bir hata production'a gitmeden, mümkün olan en erken noktada yakalanır."
+    }
+  ]
+}
