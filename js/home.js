@@ -33,7 +33,7 @@ async function loadHome() {
 }
 
 // Bir <ul> listesini verilen öğelerle doldurur.
-// item.type "quiz" ise quiz.html'e, değilse (not/blog yazısı) page.html'e bağlar.
+// Etkileşimli dersler kendi HTML sayfasında, diğer içerikler ortak okuyucuda açılır.
 function fillList(list, items) {
   if (!items || items.length === 0) {
     list.innerHTML = "<li class='empty'>Henüz bir şey yok.</li>";
@@ -44,7 +44,9 @@ function fillList(list, items) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     const target = item.type === "quiz" ? "quiz.html?file=" : "page.html?file=";
-    a.href = target + item.file;
+    a.href = item.type === "lesson" && /^lessons\/[\w-]+\.html$/.test(item.file)
+      ? item.file
+      : target + item.file;
     a.textContent = item.title;
     li.appendChild(a);
 

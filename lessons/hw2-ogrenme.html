@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW2 Öğrenme · Cloud Computing — Özge'nin defteri</title>
+<style>
+:root{--ink:#292536;--muted:#686375;--purple:#6647b1;--dark:#50348e;--pale:#f0ebfc;--green:#17715a;--line:#e3dfda;--bg:#fdfcf9;--paper:#fff;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.63 var(--sans);-webkit-font-smoothing:antialiased}
+button,a,select{touch-action:manipulation}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0;text-align:left}
+button:disabled{cursor:default}
+a{color:var(--purple);text-underline-offset:4px}
+a:hover,summary:hover{color:var(--dark)}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9980ed;outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+h1,h2,h3{line-height:1.22;text-wrap:balance}
+h1{font:700 clamp(39px,5.3vw,59px)/1.1 Georgia,serif;letter-spacing:-.043em}
+h2{font-size:clamp(22px,3vw,27px);letter-spacing:-.033em}
+h3{font-size:19px;letter-spacing:-.02em}
+p+p{margin-top:12px}
+svg{display:block;flex-shrink:0}
+.ico{height:22px;width:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1040px;width:calc(100% - 80px);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.crumb,.flex,.pill,.topline,.tag,.actions,.tabs,.controls{display:flex;align-items:center;gap:10px}
+.bar,.topline,.actions,.controls{justify-content:space-between}
+.bar{min-height:65px;font-size:14px}
+.crumb a,.tabs a,.action{text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);font-size:16px;font-weight:730;letter-spacing:-.025em}
+.brand svg{color:var(--purple)}
+.sep{color:#b1aabb;margin:0 5px}
+details{position:relative}
+summary{cursor:pointer;color:var(--purple);font-weight:620}
+.plan summary{display:flex;align-items:center;gap:8px;list-style:none}
+.plan summary::-webkit-details-marker{display:none}
+.plan summary .ico{width:18px}
+.plan div{position:absolute;right:0;top:36px;z-index:5;width:min(330px,87vw);background:white;padding:20px;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px #26203414}
+.plan ol{padding-left:20px}
+.plan li+li{margin-top:12px}
+.intro{padding:37px 0 27px;position:relative;isolation:isolate}
+.intro p{color:var(--muted);font-size:17px;margin-top:12px;max-width:82%}
+.tag{color:var(--purple);font-size:12px;letter-spacing:.105em;font-weight:750;text-transform:uppercase}
+.tag i{display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor}
+.intro .tag{margin-bottom:10px}
+.art{position:absolute;right:10px;top:14px;width:205px;z-index:-1}
+.tabs{border-bottom:1px solid var(--line);gap:34px}
+.tabs a{display:flex;align-items:center;gap:9px;min-height:54px;color:var(--muted);font-weight:600;font-size:15px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a span{border:1px solid var(--line);display:grid;place-items:center;border-radius:50%;width:23px;height:23px;font-size:12px}
+.tabs a[aria-current],.tabs a:hover{color:var(--purple);border-color:var(--purple)}
+.tabs a[aria-current] span{background:var(--purple);color:white;border-color:var(--purple)}
+section{padding:31px 0 18px}
+.lead{color:var(--muted);margin:7px 0 19px}
+.panel{background:white;border:1px solid var(--line);border-radius:19px;overflow:hidden}
+.explorer{display:grid;grid-template-columns:56% 44%}
+.map{background-color:#faf9f6;background-image:radial-gradient(#dcd8e2 0.85px,transparent 1px);background-size:14px 14px;padding:24px;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.mac{width:100%;border-radius:15px;border:1px solid #c7c3cf;background:#fff;padding:10px 14px 14px}
+.mac button{transition:background .15s,border-color .15s}
+.tier,.kernel,.app{display:flex;align-items:center;border-radius:9px;gap:9px;font-weight:650;font-size:15px}
+.tier{justify-content:space-between;width:100%;padding:8px 10px;border:1px solid transparent}
+.tier small,.app small{font-size:12px;color:var(--muted);font-weight:480;display:block}
+.vm{border:1.5px dashed #a99bc6;border-radius:12px;padding:9px;background:#f7f4ff;margin-top:8px}
+.tier[aria-pressed=true],.kernel[aria-pressed=true],.app[aria-pressed=true]{background:#e7dffc;box-shadow:inset 0 0 0 1px var(--purple);border-color:var(--purple);color:var(--dark)}
+.mac button:hover{border-color:var(--purple);background:#f1ebff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.app{padding:10px;border:1px solid #e1dcec;line-height:1.4;background:white;color:var(--ink)}
+.iconbg{border-radius:10px;display:grid;place-items:center;width:36px;height:36px;background:var(--tint);color:var(--tone);flex-shrink:0}
+.sun{--tint:#fff1d4;--tone:#ac5b10}.rss{--tint:#def4eb;--tone:#147157}.draw{--tint:#efe7ff;--tone:#7750b9}.link{--tint:#e2edff;--tone:#3968ac}
+.kernel{justify-content:center;border:1px solid #e1d9f5;background:#ece7f9;color:#554372;font-size:13px;width:100%;padding:7px}
+.info{display:flex;flex-direction:column;padding:30px;align-self:stretch;justify-content:center;gap:13px}
+.info .tag{font-size:11px}
+.info h3{font-size:23px}
+.info p,.info .hint{font-size:15px}
+.hint{background:#f6f3fc;border-radius:10px;padding:13px 16px;color:#493574}
+.controls{margin-top:auto;padding-top:6px}
+.controls button,.linkbtn{color:var(--purple);font-weight:650;font-size:14px}
+.controls button:hover,.linkbtn:hover{text-decoration:underline}
+.counter,.small{color:var(--muted);font-size:13px}
+.read{max-width:770px;margin:0 auto}
+.unit{margin:40px 0}
+.unit h2{margin-bottom:14px}
+.unit h3{margin:23px 0 8px}
+.unit ul,.unit ol{padding-left:23px;margin:15px 0}
+.unit li+li{margin-top:10px}
+code,pre,select{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+code{font-size:.9em;background:#f0eef5;border-radius:4px;color:#543f78;padding:.13em .3em;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#292637;color:#f9f7ff;font-size:14px;line-height:1.72;border-radius:12px;padding:18px 20px;margin:16px 0}
+pre b{color:#cebaff}
+.unit details,.sources{border-block:1px solid var(--line);margin:20px 0 0;padding:14px 0}
+details p,.sources ul{margin:12px 0 0}
+.switcher{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 12px}
+.switcher button{font-weight:600;padding:7px 14px;font-size:14px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.switcher button[aria-pressed=true],.switcher button:hover{background:var(--pale);border-color:#bcaade;color:var(--dark)}
+.note{border-left:3px solid var(--purple);padding:6px 0 6px 17px;margin:15px 0 21px}
+.note b{color:var(--dark)}
+.compare{display:grid;grid-template-columns:1fr 1fr;margin:18px 0;gap:24px}
+.compare>div{border-top:2px solid #8972c6;padding-top:13px}
+.compare h3{margin:0 0 8px}
+.compare>div+div{border-color:#489682}
+.actions{border-top:1px solid var(--line);padding:22px 0}
+.action{background:var(--purple);color:white;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;font-weight:650;font-size:15px}
+.action:hover{color:white;background:var(--dark)}
+.action:disabled{background:#ece9f0;color:#787383}
+.actions a:not(.action){font-size:14px}
+.lab{padding:24px;margin:18px 0 25px}
+.pick{display:grid;grid-template-columns:1fr 26px 1.25fr;align-items:center;gap:12px}
+.pick label{font-size:14px;font-weight:600;min-width:0}
+select{border:1px solid #d1cbdf;background:#faf8ff;padding:12px 8px;width:100%;border-radius:9px;margin:5px 0;font-size:14px}
+.pick svg{margin-top:20px;color:var(--purple)}
+#outcome{margin-top:18px;padding:18px;border-radius:11px;background:#e6f6ef;color:#175a4a}
+#outcome[data-ok=false]{background:#fff2e2;color:#88421b}
+#outcome strong{display:block;margin-bottom:4px}
+.path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#464056;margin:18px 0}
+.path span{border:1px solid var(--line);padding:6px 10px;border-radius:7px;background:#fff}
+.path b{color:var(--purple)}
+.lab .small{margin:12px 0 0}
+.line{padding:8px 0 8px 28px;border-left:1px solid #d6c9ed;margin-left:7px;position:relative}
+.line:before{content:"";width:11px;height:11px;border:3px solid var(--bg);background:var(--purple);border-radius:50%;position:absolute;left:-9px;top:14px}
+.line strong{display:block}
+.pad{padding:26px}
+.progress{height:5px;border-radius:6px;background:#efebf4;margin:12px 0 22px}
+.progress div{height:100%;border-radius:inherit;background:var(--purple)}
+#quiz h3{font-size:21px}
+#answers{display:grid;gap:10px;margin:20px 0}
+#answers button{border-radius:10px;border:1px solid #dad6e4;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
+#answers button span{display:grid;place-items:center;font:bold 13px var(--sans);width:27px;height:27px;border-radius:7px;background:#f2eefb;flex-shrink:0}
+#answers button:hover:enabled{border-color:var(--purple)}
+#answers .yes{background:#e7f7f0;border-color:#54aa8d}
+#answers .no{background:#fff0e8;border-color:#d98a65}
+#quiz .actions{margin-top:18px;padding-bottom:0}
+#quiz .hint:empty{display:none}
+footer{margin:6px 0 44px;color:var(--muted);font-size:14px}
+footer li{margin:5px 0}
+@media(max-width:900px){.wrap{width:calc(100% - 48px)}.info,.map{padding:18px}.app{padding:9px 6px;font-size:14px}.app small,.tier small{font-size:11px}.app .iconbg{width:28px;height:28px}.art{width:159px;right:0;top:22px}.intro p{max-width:76%}.explorer{grid-template-columns:55% 45%}}
+@media(max-width:760px){.explorer{grid-template-columns:1fr}.map{border:0;border-bottom:1px solid var(--line)}.intro p{max-width:100%;font-size:16px}.intro{padding:29px 0 17px}.art{width:115px;top:7px}.tabs{gap:21px}.tabs a{font-size:14px}.app{padding:9px}.map{padding:16px}.info{gap:10px;padding:22px}.controls{padding-top:7px}.compare{grid-template-columns:1fr;gap:18px}.unit{margin:32px 0}.info h3{font-size:21px}.crumb .sep,.crumb>a:not(.brand){display:none}.actions{gap:14px;flex-wrap:wrap}}
+@media(max-width:560px){body{font-size:15px}.wrap{width:calc(100% - 32px)}.brand{font-size:15px}.bar{min-height:56px;font-size:13px}.art{width:80px;top:16px;right:-2px}.tag{font-size:10px}.intro h1{font-size:clamp(30px,8vw,39px)}.tabs{gap:0;justify-content:space-between}.tabs a{font-size:13px;gap:5px;min-height:46px}.tabs a span{font-size:11px;width:19px;height:19px}.map{padding:9px}.mac{padding:6px 7px 8px}.tier{font-size:13px;padding:6px}.app{font-size:13px;gap:6px;padding:9px 6px}.kernel{font-size:12px}.grid{gap:6px;margin:7px 0}.vm{padding:6px;margin-top:4px}.iconbg .ico{width:18px}.info{padding:17px}.pick{display:block}.pick svg{display:none}.pick label{display:block;margin-bottom:8px}.lab,.pad{padding:16px}.lead{font-size:14px}.action{font-size:14px;padding:10px 13px}.tabs a:nth-child(2) .extra{display:none}section{padding-top:24px}.path{gap:5px}.path span{font-size:12px;padding:5px 6px}.small{font-size:12px}.flex{gap:5px}.unit h2{font-size:22px}pre{font-size:12px;padding:14px}}
+@media(max-width:380px){.art,.app .iconbg{display:none}.tabs a{font-size:12px}.tier small{font-size:10px}.brand{font-size:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="book" viewBox="0 0 24 24"><rect x="5" y="2" width="16" height="20" rx="3"/><path d="M9 2v20M3 7h4M3 12h4M3 17h4M13 8h4"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></symbol>
+<symbol id="mac" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M2 20h20M9 9l2 2-2 2m4 0h2"/></symbol>
+<symbol id="server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.5M7 17.5h.5M12 6.5h5m-5 11h5"/></symbol>
+<symbol id="weather" viewBox="0 0 24 24"><path d="M5 20a4 4 0 0 1 0-8 6 6 0 0 1 11.7 1 3.5 3.5 0 1 1 .5 7zM13 8a4 4 0 0 1 7 3M16 2v2m6 2-1.4 1M10 4l1.2 1.3"/></symbol>
+<symbol id="rss" viewBox="0 0 24 24"><circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" stroke-width="2.5"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16zm12-16 4 4M4 16l4 4"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5zM9 8h6"/></symbol>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap bar">
+ <div class="crumb"><a class="brand" href="../index.html"><svg class="ico"><use href="#book"/></svg>Özge'nin defteri</a><span class="sep">/</span><a href="../index.html#cloud-computing">Cloud Computing</a></div>
+ <details class="plan"><summary><svg class="ico"><use href="#list"/></svg>Çalışma planı</summary><div>
+ <ol><li><strong>Genel bakış · Bu sayfa</strong><br>Bir container nerede çalışır? İstekler nereye gider?</li><li><strong>Kurulum · Sonraki tur</strong><br>Dosyaları satır satır okuyup sistemi sıfırdan kurma.</li><li><strong>Demo · Sonraki tur</strong><br>Bir arızayı loglardan bulup kararlarını sözlü açıklama.</li></ol>
+ </div></details>
+</div>
+</header>
+<main class="wrap">
+ <div class="intro">
+ <div class="tag"><span lang="en">Cloud Computing</span> <i></i> 1. tur <i></i> Genel bakış</div>
+ <h1>HW2 Öğrenme</h1>
+ <p>Tek bir Linux sanal makinesi, dört container. Ankara’nın hava durumu tarayıcıma nasıl geliyor?</p>
+ <svg class="art" viewBox="0 0 200 148" aria-hidden="true">
+ <defs><g id="cube" stroke="#553a91" stroke-width="1.65" stroke-linejoin="round"><path d="m0 0 28-14 28 14-28 14Z" fill="#eee8fd"/><path d="m0 0 28 14v32L0 32Z" fill="#cbbaf5"/><path d="m56 0-28 14v32l28-14Z" fill="#aa91eb"/><path d="m7 12 12 6m-12 0 12 6" fill="none" stroke-linecap="round"/><circle cx="48" cy="26" r="2" fill="#fff" stroke="none"/></g></defs>
+ <path d="M8 105Q59 139 113 139L194 95 105 52Z" fill="#eee8fb"/>
+ <path d="M8 88 96 44l91 44v10l-88 44-91-44Z" fill="#fff" stroke="#543c8e" stroke-width="1.6" stroke-linejoin="round"/>
+ <path d="m8 88 91 44 88-44m-88 44v10" fill="none" stroke="#543c8e" stroke-width="1.6"/>
+ <use href="#cube" x="32" y="57"/><use href="#cube" x="107" y="57"/><use href="#cube" x="70" y="76"/><use href="#cube" x="70" y="32"/>
+ <path d="M22 52c-26-19 1-42 33-24m-9 2 10-2-4-10M153 28h12m-6-6v12M177 49h7m-3.5-3.5v7" fill="none" stroke="#8060c5" stroke-width="2" stroke-linecap="round"/>
+ </svg>
+ </div>
+ <nav class="tabs" aria-label="İlk turun bölümleri">
+  <a href="#temeller"><span>1</span>Temeller</a>
+  <a href="#ag"><span>2</span>Ağ ve portlar</a>
+  <a href="#test"><span>3</span>Kendini dene</a>
+ </nav>
+ <section id="temeller">
+  <h2>Hangi parça nerede çalışıyor?</h2>
+  <p class="lead">Şemadan bir parça seç. Her uygulamanın nerede çalıştığını ve ne yaptığını incele.</p>
+  <div class="panel explorer">
+   <div class="map">
+    <div class="mac">
+     <button class="tier" data-part="0" aria-pressed="true"><span class="flex"><svg class="ico"><use href="#mac"/></svg>Mac · macOS</span><small>Tarayıcı ve terminal</small></button>
+     <div class="vm">
+      <button class="tier" data-part="1"><span class="flex"><svg class="ico"><use href="#server"/></svg>Linux VM</span><small>Podman Machine</small></button>
+      <div class="grid">
+       <button class="app sun" data-part="3"><span class="iconbg"><svg class="ico"><use href="#weather"/></svg></span><span>Weather<small>RSS üretir</small></span></button>
+       <button class="app rss" data-part="4"><span class="iconbg"><svg class="ico"><use href="#rss"/></svg></span><span>FreshRSS<small>RSS okur</small></span></button>
+       <button class="app draw" data-part="5"><span class="iconbg"><svg class="ico"><use href="#pen"/></svg></span><span>Excalidraw<small>Çizim editörü</small></span></button>
+       <button class="app link" data-part="6"><span class="iconbg"><svg class="ico"><use href="#mark"/></svg></span><span>Linkding<small>Yer imleri</small></span></button>
+      </div>
+      <button class="kernel" data-part="2"><svg class="ico"><use href="#chip"/></svg>Ortak Linux çekirdeği</button>
+     </div>
+    </div>
+   </div>
+   <div class="info">
+    <div class="tag" id="part-kind"></div>
+    <div aria-live="polite"><h3 id="part-title"></h3><p id="part-copy" style="margin-top:12px"></p></div>
+    <div class="hint" id="part-tip"></div>
+    <div class="controls"><button id="prev">← Önceki</button><span class="counter" id="count"></span><button id="next">Sonraki →</button></div>
+   </div>
+  </div>
+  <div class="read">
+   <div class="unit">
+    <h2>Bir container ne kadar “bilgisayar”?</h2>
+    <p>Weather’ın kendi IP’si, dosyaları ve portu varsa neden ona da sanal makine demiyoruz?</p>
+    <div class="compare">
+     <div><h3>Sanal makine (VM)</h3><p>Bir <strong>hypervisor</strong>, işlemci ve bellek gibi kaynakları sanal donanım olarak sunar. VM bu donanım üzerinde kendi işletim sistemini ve çekirdeğini başlatır. Bizim VM’e 2 sanal CPU ve 4 GiB RAM ayırdık.</p></div>
+     <div><h3>Container</h3><p>Çalışan bir programa süreç (process) denir. Container, bir veya daha fazla süreci yalıtılmış bir ortamda çalıştırır. Weather’ın içinde Python ile kütüphaneler bulunur. Python dosya okurken VM’in Linux çekirdeğine başvurur. Dört uygulama aynı çekirdeği paylaşır.</p></div>
+    </div>
+    <p><strong>Namespace</strong> sürecin hangi kaynakları görebileceğini belirler. Örneğin ağ namespace’i her container’a kendi ağ arayüzlerini ve port alanını verebilir. <strong>Cgroup</strong> ise süreçlerin kaynak tüketimini ölçmeye ve sınırlamaya yarar.</p>
+    <div class="note"><b>Tahmin et.</b> <code>podman stats</code> her satırda yaklaşık 4 GB sınır gösteriyorsa dört container için 16 GB mı ayrılmıştır?</div>
+    <details><summary>Cevabı ve ölçümü göster</summary><p>Hayır. Aynı VM’in belleğini paylaşıyorlar. Bir ölçümde Weather 29,51 MB, FreshRSS 54,01 MB, Excalidraw 3,08 MB, Linkding 202 MB kullandı. Toplam yaklaşık 289 MB. Bu anlık değer, yoğun kullanımda çıkabilecek en yüksek değeri vermez.</p></details>
+   </div>
+   <div class="unit">
+    <h2>Dosyadan çalışan uygulamaya</h2>
+    <p>Python kodunu yeni bir bilgisayara götürdüğümü düşün. Hangi Python sürümü ve hangi paketler gerekli? Bunları bir kez tanımlayıp aynı ortamı tekrar oluşturabilirim. Dört kavramı sırayla seçip aralarındaki farkı incele.</p>
+    <div id="build-tabs" class="switcher" role="group" aria-label="Oluşturma aşamaları">
+     <button data-build="0">1 · Containerfile</button><button data-build="1">2 · Image</button><button data-build="2">3 · Container</button><button data-build="3">4 · Volume</button>
+    </div>
+    <div aria-live="polite" id="build-box"></div>
+    <details><summary>Registry, repository ve tag ne anlama geliyor?</summary>
+    <p><code>docker.io/library/python:3.12-slim</code> adresinde <strong>docker.io</strong> imajların dağıtıldığı registry, <strong>library/python</strong> imaj deposu, <strong>3.12-slim</strong> seçilen etikettir. <code>pull</code> indirir, <code>push</code> gönderir. Bir etiket zamanla başka bir sürüme işaret edebilir. <code>latest</code> otomatik güncelleme yapmaz.</p>
+    <p>Weather imajını yerelde oluşturduk. Diğer üç uygulamanın hazır imajlarını kullandık. ARM64 Mac’ten x86_64 Fedora’ya taşırken hedef mimariyi destekleyen imajlar gerekir. Weather imajını yeni makinede Containerfile’dan yeniden oluşturabiliriz.</p></details>
+   </div>
+   <div class="unit">
+    <h2>Docker, Podman ve systemd ne iş yapıyor?</h2>
+    <p>Slaytlardaki Docker örneğini ödevdeki Podman ile eşleştirelim. İkisi de imaj oluşturup container başlatabilir.</p>
+    <div class="compare">
+     <div><h3>Docker Engine</h3><p>Terminaldeki Docker istemcisi isteği <code>dockerd</code> adlı arka plan servisine gönderir. Bu sürekli çalışan programa <strong>daemon</strong> denir. Docker’ın rootless çalışma seçeneği de vardır.</p></div>
+     <div><h3>Podman</h3><p>Linux’ta yerel Podman komutları için kalıcı bir merkezi daemon gerekmez. Mac’teki istemci ise VM’deki Podman’a bağlanabilir. <strong>Rootless</strong>, bizim örneğimizde container’ları Linux’ta <code>core</code> kullanıcısının yetkileriyle yönetmek demektir.</p></div>
+    </div>
+    <p>Root, Linux’ta sistem yöneticisi hesabıdır. Daemon ve root birbirinden bağımsız iki kavramdır. Hem Docker hem Podman, Linux container’larını çalıştırırken çekirdeğin bu mekanizmalarını kullanır.</p>
+    <h3>Bilgisayar açılınca Weather’ı kim başlatır?</h3>
+    <p><strong>systemd</strong>, Linux’ta servislerin ne zaman ve hangi sırayla çalışacağını yönetir. Bir <strong>unit</strong> yönettiği birimdir. Örneğin <code>.service</code> bir işin nasıl çalışacağını, <code>.timer</code> ne zaman tetikleneceğini tarif eder. <code>systemctl --user</code> ile kendi kullanıcımın yöneticisine komut veririm.</p>
+    <p><strong>Quadlet</strong>, Podman için yazdığımız kısa tanımları systemd’nin anlayacağı servislere dönüştürür. Dosyaları takip edelim.</p>
+    <ol>
+     <li><code>weather.build</code> ile <code>weather.network</code> imaj ve ağın nasıl oluşturulacağını tanımlar.</li>
+     <li><code>weather.container</code> bu ikisine başvurur. <code>daemon-reload</code> sırasında Quadlet, <code>weather-build.service</code>, <code>weather-network.service</code> ve <code>weather.service</code> birimlerini üretir.</li>
+     <li><code>start weather.service</code> gerekli bağımlılıkları devreye alır ve Podman aracılığıyla uygulamayı çalıştırır. <code>status</code> durumunu, <code>journalctl</code> kayıtlarını gösterir.</li>
+    </ol>
+    <pre><b># Linux VM içinde, incelemek için</b>
+systemctl --user cat weather.service
+systemctl --user status weather.service --no-pager
+journalctl --user -u weather.service -n 10 --no-pager
+podman ps</pre>
+    <details><summary>SSH bağlantısını kapatınca ne olur?</summary><p><code>loginctl enable-linger</code> kullanıcı yöneticisinin oturum olmadan da çalışmasını sağlar. Quadlet dosyasındaki <code>WantedBy=default.target</code> otomatik başlatma bağlantısını kurar. <code>Restart=on-failure</code> ise hata durumunda yeniden başlatma politikasıdır. VM kapanırsa bu servisler de durur.</p></details>
+    <details><summary>Docker Compose ve Kubernetes bu resimde nerede?</summary><p>Compose birden fazla servisi tek bir YAML tanımında bir araya getirir. Bu ödevde aynı sunucuda Quadlet ve systemd kullandık. Çok sayıda sunucuda hangi container’ın nerede çalışacağı, kaç kopyasının olacağı ve yükün nasıl dağıtılacağı gibi işler için Kubernetes gibi orkestrasyon araçları kullanılabilir.</p></details>
+   </div>
+   <div class="actions"><a href="#temeller" data-up>↑ Şemaya dön</a><a class="action" href="#ag">Ağ ve portlara geç →</a></div>
+  </div>
+ </section>
+ <section id="ag" hidden>
+  <div class="read">
+   <h2>Bir istek nereye gider?</h2>
+   <p class="lead">Aynı adres, isteği hangi ortamdan gönderdiğine göre farklı bir yere gidebilir. Önce tarayıcıyı, sonra FreshRSS’i seç.</p>
+   <div class="lab panel">
+    <div class="tag">Adres deneyi</div>
+    <div class="pick" style="margin-top:14px">
+     <label>İsteği gönderen<select id="from"><option value="mac">Mac tarayıcısı</option><option value="fresh">FreshRSS</option><option value="weather">Weather</option></select></label>
+     <svg class="ico"><use href="#arrow"/></svg>
+     <label>HTTP hedefi<select id="to"><option>localhost:8080</option><option>localhost:4321</option><option>weather:4321</option><option>localhost:80</option><option>localhost:8081</option><option>localhost:8082</option></select></label>
+    </div>
+    <div id="result" aria-live="polite"><div class="path" id="route"></div><div id="outcome"></div></div>
+    <p class="small">Ödevdeki port ve DNS ayarlarına dayanan simülasyon. Gerçek bir bağlantı kurmaz. İlgili servislerin çalıştığı ve başka uygulamaların bu portları kullanmadığı varsayılır.</p>
+   </div>
+   <div class="unit">
+    <h2>Adresin üç parçası</h2>
+    <pre><b>http://</b>weather:<b>4321</b>/</pre>
+    <ul>
+     <li><strong>HTTP</strong> istemci ve sunucunun istek ve cevapları nasıl ilettiğini tanımlayan protokoldür. İstek gönderen taraf istemci, yanıt veren taraf sunucudur. Tarayıcı da FreshRSS de istemci olabilir.</li>
+     <li><strong>weather</strong> hedefin adıdır. <strong>DNS</strong> bu adı ağdaki IP adresine çevirir. Bir çalıştırmada bu adres <code>10.89.0.2</code> idi. Yeniden oluşturulunca değişebilir.</li>
+     <li><strong>4321</strong> hedef TCP portudur. IP ağdaki adresi, port o adreste hangi uygulamanın bağlantıyı karşılayacağını belirlemeye yarar. Sondaki <code>/</code> Flask’ın yanıt verdiği yoldur.</li>
+    </ul>
+    <p>Bir program <strong>dinlemeye</strong> başladığında belirli bir adres ve porttan gelen bağlantıları kabul eder. Weather içindeki Flask <code>0.0.0.0:4321</code> üzerinde dinler. Buradaki “tüm IPv4 arayüzleri” Weather’ın kendi ağ ortamına aittir.</p>
+    <h3>8080 ile 80 neden farklı?</h3>
+    <div class="path"><span>Mac · localhost:8080</span><b>→</b><span>VM · 8080</span><b>→</b><span>FreshRSS · 80</span></div>
+    <p><code>PublishPort=8080:80</code> soldaki host (container’ları çalıştıran Linux makinesi) portuna gelen TCP bağlantısını sağdaki container portuna yönlendirir. Bizim Mac kurulumunda VM’in yayımlanan portuna Mac’ten de erişebildik. Excalidraw da içeride 80 kullanıyor. Kendi ağ ortamı olduğu için bu sorun çıkarmıyor. Dışarıda 8081’i seçtik. Linkding’in eşlemesi <code>8082:9090</code>.</p>
+    <p><code>EXPOSE 4321</code> imajın kullandığı portu belgeler. Weather için bir host eşlemesi tanımlamadık. Bu yüzden <code>podman ps</code> içinde 4321/tcp görünürken <code>podman port weather</code> boş döndü.</p>
+    <h3>İki container nasıl konuşuyor?</h3>
+    <p><strong>Bridge</strong> aynı sanal ağa bağlı arayüzler arasında trafiği taşır. <code>weather-net</code> ağına Weather ve FreshRSS’i bağladık. FreshRSS bu ağın DNS’i ile <code>weather</code> adını bulur, doğrudan 4321’e bağlanır. <code>INTERNAL_HOST_ALLOWLIST</code> ise FreshRSS uygulamasının bu yerel hedefe istek göndermesine izin verir.</p>
+    <div class="note"><b>En çok karışan nokta</b><p><code>localhost</code> her zaman isteği gönderenin kendi ağ ortamına döner. Weather içinden <code>localhost:4321</code> çalışır. FreshRSS içinden aynı adres FreshRSS’in kendisine gider. Yukarıdaki deneyde ikisini de dene.</p></div>
+    <details><summary>Arkadaşım kendi bilgisayarından nasıl bağlanır?</summary><p>Aynı yerel ağdaki başka bir cihaz, sunucunun o ağdan erişilebilen IP adresini ve yayımlanan portu kullanır. Örneğin <code>http://192.168.1.20:8080/</code> ancak sunucunun adresi gerçekten buysa ve ağ ile güvenlik duvarı izin veriyorsa çalışır. Mac’te ek olarak VM yönlendirmesinin LAN’dan erişilebilir olması gerekir. Mac’te localhost testimiz bunu tek başına kanıtlamaz.</p></details>
+   </div>
+   <div class="unit">
+    <h2>3,7 °C ekrana nasıl geldi?</h2>
+    <p>Şimdi bağlantıyı verinin zaman çizelgesiyle birleştirelim. Burada her satır ayrı bir olay. Tarayıcıdan sayfayı açmak, bu olayların hepsini tekrar başlatmaz.</p>
+    <div style="margin-top:18px">
+     <div class="line"><strong>1 · Weather başlıyor</strong>Python, Open-Meteo API’sine HTTPS isteği gönderiyor. Yanıt, sıcaklık ve nem gibi alanlar içeren JSON verisi.</div>
+     <div class="line"><strong>2 · Python bir RSS kaydı hazırlıyor</strong>RSS, okuyucuların takip edebildiği XML tabanlı bir yayın biçimi. <code>feedgen</code> veriyi başlık, tarih ve açıklamaya dönüştürüyor. Flask bu belgeyi sunuyor.</div>
+     <div class="line"><strong>3 · FreshRSS yayını kontrol ediyor</strong>Okuyucu <code>http://weather:4321/</code> adresinden XML’i alıyor. Yeni kaydı kendi veritabanına ekliyor. Weather, FreshRSS’e kendiliğinden veri göndermiyor.</div>
+     <div class="line"><strong>4 · Tarayıcı sayfayı açıyor</strong>Mac’ten 8080’e bağlanınca FreshRSS’in oluşturduğu HTML sayfasında “Ankara 13:31” kaydını okuyorum.</div>
+    </div>
+    <h3>Neden iki farklı zamanlama var?</h3>
+    <p>İlk başarılı çağrıdan sonra Python aynı XML’i bellekte tutuyor. Bunu belirleyen satırlar aşağıda.</p>
+    <pre>body = build_feed()       <b># Başlangıçta</b>
+body = body or build_feed()  <b># İstek sırasında</b></pre>
+    <p><code>body</code> doluysa Python <code>or</code> ifadesinin sağ tarafını çalıştırmaz. İlk çağrı başarısızsa tekrar dener. Başarılı ölçümden sonra ise yeni veri almak için süreci yeniden başlatırız.</p>
+    <div class="compare">
+     <div><h3>Weather · 3 saatte bir</h3><p><code>weather-refresh.timer</code>, kısa bir <code>oneshot</code> servisini tetikler. Bu servis <code>weather.service</code> için <code>restart</code> çalıştırır. Zaten aktif olan servise yalnızca <code>start</code> demek Python’ı yeniden başlatmaz.</p></div>
+     <div><h3>FreshRSS · :13 ve :43</h3><p><code>CRON_MIN=13,43</code>, okuyucunun güncelleme görevini saatin 13. ve 43. dakikalarında çalıştırır. Her yayının kendi kontrol aralığı da etkili olabilir. Yeni ölçümün görünmesi gecikebilir.</p></div>
+    </div>
+    <details><summary>Ödevde üç saati gerçekten doğruladık mı?</summary><p><code>OnActiveSec=3h</code> timer’ın etkinleşmesinden, <code>OnUnitActiveSec=3h</code> tetiklenen yardımcı servisin son etkinleşmesinden itibaren sayar. Ölçüm testinde 13:26’da 3,4 °C olan kayıt elle yeniden başlatınca 13:31’de 3,7 °C oldu. Loglardaki 21:38:58 ve 22:09:30 arasında yalnızca 30 dakika 32 saniye var. Bir sonraki tetikleme 01:09:30 için planlanmıştı. Planı ve yenileme etkisini gördük. Tam döngüyü kanıtlamak için kesintisiz çalışan VM’de sonraki tetiklemeyi de gözlemlemek gerekir.</p></details>
+    <h3>Nerede sorun var?</h3>
+    <p>Arayüz açılıyor ama eski sıcaklık görünüyorsa önce Weather’ın verdiği XML’de yayın saatine bak. XML yeniyse okuyucunun son kontrolünü incele. XML de eskiyse timer’ı ve yeniden başlatma kayıtlarını kontrol et.</p>
+    <pre><b># VM içinde, yapılandırmayı değiştirmeden</b>
+podman port freshrss
+podman network inspect weather-net
+systemctl --user list-timers --all
+journalctl --user -u weather-refresh.service -n 12
+podman exec weather python -c "import requests; print(requests.get('http://localhost:4321/',timeout=15).text)"</pre>
+   </div>
+   <div class="actions"><a href="#temeller">← Temellere dön</a><a class="action" href="#test">Kendini dene →</a></div>
+  </div>
+ </section>
+ <section id="test" hidden>
+  <div class="read">
+   <h2>Bu sistemi birine anlatabilir miyim?</h2>
+   <p class="lead">Bir cevap seç. Açıklamayı okuduktan sonra sıradaki soruya geç. Sonunda zorlandığın soruları tekrar çözebilirsin.</p>
+   <div id="quiz" class="panel pad">
+    <div class="topline"><span id="position" class="tag"></span><span id="score" class="small"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <h3 id="question" tabindex="-1"></h3>
+    <div id="answers"></div>
+    <div class="hint" role="status" id="why"></div>
+    <div class="actions"><button id="reset" class="linkbtn">Baştan çöz</button><button class="action" id="advance" disabled>Sonraki soru →</button></div>
+   </div>
+   <div class="unit">
+    <h2>Son bir sözlü prova</h2>
+    <p>Notlara bakmadan 45 saniyede anlat. “Neden bir Linux VM var? Hangi servis 4321’i görüyor? Yeni sıcaklık hangi iki işten sonra ekranda görünür?”</p>
+    <details><summary>Örnek anlatımla karşılaştır</summary><p>Mac’imde Podman Machine ile bir Linux VM oluşturdum. Dört container VM’in çekirdeğini paylaşıyor. Weather açıldığında Open-Meteo’dan veriyi alıp RSS hazırlıyor. FreshRSS ortak ağ üzerinden Weather’ın 4321 portundan bu yayını çekiyor. Ben tarayıcıdan FreshRSS’e 8080 üzerinden bağlanıyorum. Weather aynı sonucu bellekte tuttuğu için systemd ile üç saatte bir yeniden başlatıyorum. Yeni kaydı FreshRSS bir sonraki başarılı kontrolünde gösteriyor.</p></details>
+   </div>
+   <div class="actions"><a href="#ag">← Ağ ve portlara dön</a><a href="#temeller">Şemayı yeniden incele ↑</a></div>
+  </div>
+ </section>
+ <footer class="read">
+  <details class="sources"><summary>Slaytlar ve kaynaklar</summary>
+   <ul>
+    <li>CENG 495 · 06a, Virtual Machines and Virtualization, s. 13–16 ve 24–25. VM, hypervisor ve işletim sistemi düzeyinde sanallaştırma.</li>
+    <li>06b, Resource Virtualization, s. 46–47. Sanal ağ arayüzleri ve köprü üzerinden iletişim.</li>
+    <li>06c, Containerization, s. 3–8, 11–25. Kernel, namespace, cgroup, Docker, katmanlar, registry ve Compose.</li>
+    <li>06d, Container Orchestration, s. 2–7. Ölçekleme ve servis yönetimi.</li>
+    <li>Uygulama örnekleri CENG 495 HW2’deki Quadlet dosyaları, Python uygulaması ve 16 Aralık testlerinden alındı.</li>
+    <li><a href="https://docs.podman.io/en/latest/markdown/podman-machine.1.html">Podman Machine</a> · <a href="https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html">Quadlet</a> · <a href="https://docs.docker.com/get-started/docker-overview/">Docker mimarisi</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html">systemd.timer</a></li>
+   </ul>
+  </details>
+ </footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const all = s => [...document.querySelectorAll(s)];
+// Her kavram, seçilen parçanın bu kurulumdaki rolüyle açıklanır.
+const parts = [
+ ["Fiziksel bilgisayar","Mac, VM ve Podman nasıl ilişkili?","Mac fiziksel bilgisayarım. Mac’in içinde tek bir sanal makine (VM) çalışıyor. Podman bu VM’deki dört uygulamayı ayrı container’larda çalıştırıyor. Üçünün arayüzünü Mac’teki tarayıcımdan açıyorum.","Mac terminalinde podman machine ssh komutuyla VM’e bağlandım. core@localhost göründüğünde komutlarım artık Linux’ta çalışıyordu."],
+ ["Sanal makine","Mac’ime neden Linux kurdum?","Linux container’ları bir Linux çekirdeğine ihtiyaç duyuyor. Podman Machine, Mac’imde bunun için bir sanal makine oluşturdu. Dört uygulamanın her biri bu VM içinde ayrı bir container’da çalışıyor.","Linux sunucuda gerekli çekirdek zaten var. Orada Podman’ı doğrudan kullanabiliyorum."],
+ ["İşletim sistemi","Dört uygulama, tek çekirdek","Kernel, programların CPU, bellek, dosyalar ve ağ gibi kaynaklara erişimini yöneten çekirdektir. Python ve diğer uygulamalar sistem çağrılarıyla aynı Linux çekirdeğinden hizmet alır.","Weather’ı yeniden başlattığımda Linux’u yeniden başlatmadım. Diğer üç container çalışmaya devam etti."],
+ ["Container · 1 / 4","Weather ne üretiyor?","Verilen Python programı açılışta Ankara’nın hava durumunu alıyor. Bu veriyi makinece okunabilen bir RSS belgesine çeviriyor. Flask, programın HTTP isteklerini karşılayan web kısmı.","FreshRSS, Weather’ın 4321 portuna ortak ağdan ulaşıyor. Tarayıcıdan açtığım sayfayı FreshRSS sunuyor."],
+ ["Container · 2 / 4","FreshRSS neden ayrı?","Bir okuyucu, yayınlara abone olur ve yeni kayıtları saklar. FreshRSS, Weather’a HTTP isteği gönderirken istemcidir. Tarayıcıma HTML sayfası sunarken sunucudur.","Kaynak adresi weather:4321, benim Mac’ten açtığım arayüz localhost:8080. İki farklı istek var."],
+ ["Container · 3 / 4","Çizimim nerede duruyor?","Excalidraw çizim uygulamasının dosyalarını sunuyor. Çizim işlemi tarayıcıda çalışıyor. Bu kurulumda sahne tarayıcıda saklanabilir ve ayrıca dosyaya aktarılabilir.","Başka bir tarayıcıdan aynı 8081 portunu açmak, ilk tarayıcının yerel çizimlerini otomatik olarak getirmez."],
+ ["Container · 4 / 4","Yer imlerim nerede duruyor?","Linkding yer imlerini sunucuda tutuyor. linkding-data adlı volume veritabanını container’ın yazılabilir katmanından ayrı saklıyor. Arayüze 8082 üzerinden erişiyorum.","Container yeniden oluşturulursa aynı volume bağlanmalı. Başka bilgisayara yalnızca tanım dosyasını götürmek kayıtları taşımaz."]
+];
+let current=0;
+function showPart(index){
+ current=(index+parts.length)%parts.length;
+ const [kind,title,copy,tip]=parts[current];
+ $('part-kind').lang=kind.startsWith('Container')?'en':'tr';
+ $('part-kind').textContent=kind;
+ $('part-title').textContent=title;
+ $('part-copy').textContent=copy;
+ $('part-tip').textContent=tip;
+ $('count').textContent=(current+1)+' / '+parts.length;
+ all('[data-part]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.part===current)));
+}
+all('[data-part]').forEach(b=>b.onclick=()=>showPart(+b.dataset.part));
+$('prev').onclick=()=>showPart(current-1);
+$('next').onclick=()=>showPart(current+1);
+showPart(0);
+
+const build = [
+ '<pre><b>FROM</b> docker.io/library/python:3.12-slim\n<b>WORKDIR</b> /app\n<b>RUN</b> pip install --no-cache-dir requests==2.34.2 flask==3.1.3 feedgen==1.0.0\n<b>COPY</b> weather_feed.py .\n<b>EXPOSE</b> 4321\n<b>CMD</b> ["python", "weather_feed.py"]</pre><p><strong>Containerfile</strong> bir metin dosyası. Docker dünyasındaki karşılığı Dockerfile. FROM ile Python imajını seçtim, /app dizinine geçtim, RUN ile paketleri kurdum ve COPY ile kodu ekledim. EXPOSE kullanılan portu belgeler. CMD, container başladığında çalışacak varsayılan komutu belirtir.</p>',
+ '<pre><b>podman images</b>\nREPOSITORY           TAG        SIZE\nlocalhost/weather    latest     182 MB</pre><p><strong>Build</strong> işlemi Containerfile ve yanındaki dosyalardan çalıştırılabilir bir paket, yani <strong>image</strong> üretir. İmajın salt okunur katmanları ve başlatma ayarları vardır. 182 MB imajın boyutudur. Python henüz başlamamış olabilir.</p>',
+ '<pre><b>systemctl --user start weather.service</b>\n<b>podman ps</b></pre><p>Podman imajdan bir <strong>container</strong> oluşturur. Ona özel bir yazılabilir katman ekler, ağını ayarlar ve Python sürecini başlatır. Aynı imajdan birden fazla bağımsız örnek üretilebilir. Durdurulmuş bir container da silinene kadar var olabilir.</p>',
+ '<pre><b>Volume</b>=freshrss-data:/var/www/FreshRSS/data</pre><p>Soldaki ad Podman’ın yönettiği kalıcı depolama alanı, sağdaki yol uygulamanın onu gördüğü yerdir. Container silinince kendi yazılabilir katmanı gider. Aynı adlı volume korunup yeniden bağlanırsa abonelikler kalabilir. Veriyi başka makineye götürmek için içeriğini de taşımak gerekir.</p>'
+];
+function showBuild(i){
+ all('[data-build]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.build===i)));
+ $('build-box').innerHTML=build[i];
+}
+all('[data-build]').forEach(b=>b.onclick=()=>showBuild(+b.dataset.build));
+showBuild(0);
+
+// Bu simülasyon yalnızca HW2 topolojisini modelliyor, ağ isteği göndermiyor.
+function simulate(){
+ const from=$('from').value, dest=$('to').value;
+ const [host,port]=dest.split(':');
+ const who={mac:'Mac',fresh:'FreshRSS',weather:'Weather'}[from];
+ const published={'8080':'FreshRSS · 80','8081':'Excalidraw · 80','8082':'Linkding · 9090'};
+ let route=[who],ok=false,reason;
+ if(host==='weather'){
+  if(from==='mac'){
+   route.push('weather çözülmedi');
+   reason='Mac, weather-net ağının DNS’ini kullanmıyor. Bu nedenle weather adı burada çözümlenmiyor. Tarayıcıda localhost:8080 ile okuyucuya gidebilirsin.';
+  }else{
+   ok=true;
+   route.push('weather-net DNS','Weather · 4321');
+   reason=from==='fresh'?'FreshRSS ortak ağda Weather’ı adıyla bulur ve RSS belgesini alır. Bu, abonelik için kullandığımız adres.':'Weather kendi ağ adını da çözebilir. Bu istek yine kendi Flask sürecine ulaşır.';
+  }
+ }else if(from==='mac' && published[port]){
+  ok=true;
+  route.push('VM · '+port,published[port]);
+  reason='Mac’teki yerel yönlendirme VM’in yayımlanan portuna ulaşır. Podman bağlantıyı '+published[port].split(' · ')[0]+' container’ının iç portuna iletir.';
+ }else{
+  route.push(who+' · '+port);
+  ok=(from==='weather' && port==='4321')||(from==='fresh' && port==='80');
+  if(ok)reason=from==='fresh'?'Okuyucu kendi web sunucusuna ulaşır. Beklenen cevap HTML sayfasıdır.':'Weather kendi Flask sürecine ulaşır. Ödevde HTTP 200 ve XML aldığımız test buydu.';
+  else if(from==='mac')reason='Bu kurulumda Mac üzerinde '+port+' için bir yönlendirme yok. '+(port==='4321'?'Weather’ın portunu host üzerinde yayımlamadık.':'FreshRSS’e 8080, Excalidraw’a 8081 üzerinden erişebilirsin.');
+  else reason='localhost bu istekte '+who+' container’ını gösteriyor. Burada '+port+' dinlenmiyor. '+(from==='fresh'?'RSS belgesini almak için weather:4321 seç.':'Weather’ın kendi uygulaması için localhost:4321 seç.');
+ }
+ $('route').replaceChildren();
+ route.forEach((v,i)=>{
+  if(i){const a=document.createElement('b');a.textContent='→';$('route').append(a)}
+  const n=document.createElement('span');n.textContent=v;$('route').append(n);
+ });
+ const title=document.createElement('strong');
+ title.textContent=ok?'Bağlantı beklenir':'Bu adresle hedefe ulaşılamaz';
+ $('outcome').dataset.ok=String(ok);
+ $('outcome').replaceChildren(title,reason);
+}
+$('from').onchange=$('to').onchange=simulate;
+simulate();
+
+const questions=[
+ ['Mac’te dört Linux container’ı çalıştırdım. Kaç Linux çekirdeği kullandım?',['Her uygulama için bir tane, toplam dört','VM’in sağladığı bir tane','Hiç, hepsi macOS çekirdeğini kullandı'],1,'Dört container aynı Linux VM’in çekirdeğini paylaşır. Her imaj kendi kullanıcı alanı dosyalarını sağlayabilir.'],
+ ['podman images içinde Weather var. Bundan tek başına ne çıkarabilirim?',['Flask şu an istek alıyor.','4321 artık host üzerinden erişilebilir.','Yerel imaj mevcut.'],2,'İmajın varlığını gördün. Çalışan örnek için podman ps, gerçek uygulama yanıtı için HTTP isteği gerekir.'],
+ ['Bir sürecin kendi ağ arayüzlerini görmesi ile bellek tüketiminin sınırlandırılması hangi sırayla sağlanır?',['Network namespace ve cgroup','Cgroup ve volume','Registry ve image'],0,'Namespace kaynakların görünümünü ayırır. Cgroup kaynak kullanımını ölçer ve sınırlayabilir.'],
+ ['Podman’ın daemonless olması ne anlama gelir?',['Arka planda hiçbir süreç çalışamaz.','Yerel Linux işlemleri sürekli çalışan merkezi bir Podman daemon’ı gerektirmez.','Her container zorunlu olarak root olmadan çalışır.'],1,'Daemonless çalışma mimariyle, rootless ise yetkilerle ilgilidir. systemd gibi ayrı süreçler çalışmaya devam edebilir.'],
+ ['FreshRSS içinden localhost:4321 neden Weather’a gitmiyor?',['localhost FreshRSS’in kendi ağ ortamını gösteriyor.','Her container için aynı port kullanılmalı.','Weather’ın imajı yerelde oluşturulmuş.'],0,'Ayrı ağ ortamlarında localhost farklı yerleri gösterir. Ortak ağda weather:4321 kullanılır.'],
+ ['Excalidraw ve FreshRSS içeride 80’i kullanıyor. Çakışmayı ne önlüyor?',['Aynı web sunucusunu paylaşıyorlar.','Uygulamalar sırayla çalışıyor.','Ayrı ağ ortamları ve farklı host portları var.'],2,'Bir uygulama 8080:80, öteki 8081:80 ile yayımlanıyor. İki eşlemenin sol tarafı farklı.'],
+ ['Host üzerinde 4321 yayımlanmamışken FreshRSS Weather’a nasıl ulaşır?',['Ortak bridge ağı üzerinden weather:4321 ile','Mac’in localhost adresiyle','EXPOSE portu otomatik yayımladığı için'],0,'Ortak ağdaki doğrudan bağlantı host portu gerektirmez. EXPOSE tek başına host eşlemesi yapmaz.'],
+ ['weather.container dosyasını değiştirdim. Önce hangi komut yeni systemd tanımını üretir?',['podman images','systemctl --user daemon-reload','podman port weather'],1,'Yeniden yükleme Quadlet üreticisini çalıştırır. Çalışan container’a yeni ayarı uygulamak için genellikle servisi yeniden başlatmak da gerekir.'],
+ ['Weather’ı çalıştıran servis zaten aktif. Timer neden ayrı bir yardımcı servis çağırıyor?',['Her üç saatte bir yeni imaj indirmek için','RSS’i JSON’a çevirmek için','Çalışan süreci açıkça yeniden başlatıp yeni veri almak için'],2,'Aktif servise start komutu vermek onu yeniden başlatmaz. Yardımcı birim restart çağırır ve çıkar.'],
+ ['FreshRSS eski sıcaklığı gösteriyor. Weather XML’inde yeni yayın saatini gördüm. Önce nereye bakarım?',['VM’in CPU mimarisine','FreshRSS’in abonelik adresine ve son kontrolüne','Python imajının boyutuna'],1,'Yayıncı güncel veriyi üretiyor. Okuyucunun o kaydı çekip çekmediğini ayırmak gerekir.'],
+ ['Yeni sunucuya sadece Quadlet dosyalarını ve uygulamayı taşıdım. Yer imlerim neden gelmedi?',['Volume tanımı eski veritabanının içeriğini taşımaz.','Linkding için host portu 9090 olmalıydı.','Tarayıcıda Weather’ı açmadım.'],0,'Named volume bir depolama alanıdır. Yeni hosta ayrıca veriyi yedekleyip aktarmak gerekir.'],
+ ['Mac’te localhost:8080 açıldı. Arkadaşımın bilgisayarından da açıldığını biliyor muyum?',['Evet, 8080 her cihazda aynı yere gider.','Evet, container çalışıyorsa tüm ağ erişebilir.','Hayır, LAN adresi ve ağ izinleriyle ayrıca test gerekir.'],2,'localhost her cihazın kendisini gösterir. Başka bir cihazdan doğru LAN adresi, port yönlendirmesi ve firewall izinleriyle erişim test edilir.']
+];
+let order,index,missed,correct,finished,answered;
+function begin(items=questions.map((_,i)=>i),focus=true){
+ order=items;index=0;missed=[];correct=0;finished=false;renderQuestion(focus);
+}
+function updateScore(){
+ $('score').textContent=correct+' doğru · '+missed.length+' yanlış';
+ $('bar').style.width=(correct+missed.length)*100/order.length+'%';
+}
+function renderQuestion(focus=true){
+ answered=false;
+ $('answers').replaceChildren();
+ $('why').textContent='';
+ $('advance').textContent='Sonraki soru →';
+ $('advance').disabled=true;
+ updateScore();
+ if(index===order.length){
+  finished=true;
+  $('position').textContent='Tur tamamlandı';
+  $('question').textContent=correct+' / '+order.length+' doğru';
+  $('why').textContent=missed.length?'Tekrar çözerken her seçeneğin neden doğru ya da yanlış olduğunu sesli anlat.':'Şimdi aşağıdaki sözlü provayı notlara bakmadan yapmayı dene.';
+  $('advance').disabled=false;
+  $('advance').textContent=missed.length?'Yanlışları tekrar çöz':'Tümünü tekrar çöz';
+  $('reset').hidden=!missed.length;
+ }else{
+  $('reset').hidden=false;
+  const [q,options,answer,explanation]=questions[order[index]];
+  $('position').textContent='Soru '+(index+1)+' / '+order.length;
+  $('question').textContent=q;
+  options.forEach((opt,i)=>{
+   const btn=document.createElement('button'),letter=document.createElement('span');
+   letter.textContent='ABC'[i];
+   btn.append(letter,opt);
+   btn.onclick=()=>{
+    if(answered)return;
+    answered=true;
+    if(i===answer)correct++;else missed.push(order[index]);
+    all('#answers button').forEach((b,j)=>{
+     b.disabled=true;
+     if(j===answer)b.classList.add('yes');
+     else if(i===j)b.classList.add('no');
+    });
+    $('why').textContent=(i===answer?'Doğru. ':'Doğru cevap '+ 'ABC'[answer]+'. ')+explanation;
+    updateScore();
+    $('advance').disabled=false;
+    $('advance').textContent=index+1===order.length?'Sonucu gör →':'Sonraki soru →';
+    $('advance').focus({preventScroll:true});
+   };
+   $('answers').append(btn);
+  });
+ }
+ if(focus)$('question').focus();
+}
+$('advance').onclick=()=>{
+ if(finished){begin(missed.length?[...missed]:undefined);return}
+ if(answered){index++;renderQuestion()}
+};
+$('reset').onclick=()=>begin();
+begin(undefined,false);
+
+function view(scroll){
+ const id=['ag','test'].includes(location.hash.slice(1))?location.hash.slice(1):'temeller';
+ all('main > section').forEach(s=>s.hidden=s.id!==id);
+ all('.tabs a').forEach(a=>{
+  if(a.hash==='#'+id)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ });
+ if(scroll)document.querySelector('.tabs').scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',()=>view(true));
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.plan'))document.querySelector('.plan').open=false;
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')document.querySelector('.plan').open=false;
+});
+view(false);
+</script>
+</body>
+</html>

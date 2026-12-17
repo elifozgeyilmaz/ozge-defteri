@@ -9,7 +9,13 @@
         { "title": "Transformerlar ile ilgili ilk öğrenirken yanlış anladığım kısımlar", "file": "notes/transformer-yanlis-anlama.md", "date": "2026-12-06", "type": "note" }
       ]
     },
-    { "name": "Cloud Computing", "slug": "cloud-computing", "items": [] },
+    {
+      "name": "Cloud Computing",
+      "slug": "cloud-computing",
+      "items": [
+        { "title": "HW2 Öğrenme · 1. tur — Container temelleri ve ağlar", "file": "lessons/hw2-ogrenme.html", "date": "2026-12-17", "type": "lesson" }
+      ]
+    },
     { "name": "TRUBA", "slug": "truba", "items": [] },
     {
       "name": "Blog",
