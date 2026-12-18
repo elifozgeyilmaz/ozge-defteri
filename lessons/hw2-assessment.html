@@ -1,0 +1,138 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CENG 477 • HW2 Assessment</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6fc;color:#20203c;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--p:#6245ce;--mut:#676781;--line:#dedeea}button{font:inherit;font-weight:550;color:inherit;background:white;cursor:pointer;border:1px solid var(--line);padding:10px 17px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:9px}button:hover:not(:disabled){border-color:var(--p);color:var(--p);background:#f7f5ff}button:disabled{opacity:.46;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #a090eb;outline-offset:2px}svg{vertical-align:middle;flex-shrink:0}header{background:white;border-bottom:1px solid var(--line)}.wrap{width:min(1110px,92%);margin:auto}.row,.bar{display:flex;align-items:center;gap:12px}.bar{justify-content:space-between}header .wrap{height:72px}.logo{font-size:20px;letter-spacing:-.6px;font-weight:750}.course{border-left:1px solid var(--line);padding-left:16px;color:var(--mut);font-size:15px}.clock{font-variant-numeric:tabular-nums;font-weight:600}.clock button{padding:8px}.hero{position:relative;overflow:hidden;margin:26px 0 22px;background:linear-gradient(100deg,#eeecff,#e0ddff);border:1px solid #dcd8fb;border-radius:21px;padding:25px 32px}.hero svg{position:absolute;right:0;top:0;height:100%;width:56%}.hero div{position:relative}.k{letter-spacing:1.5px;color:#5434bf;font-weight:750;font-size:13px}h1{font-size:clamp(30px,4vw,42px);letter-spacing:-1.6px;margin:4px 0 10px;line-height:1.2}small,.mut{color:var(--mut);font-size:14px}.meta{gap:20px;color:#484362;font-size:15px}.meta span{display:flex;align-items:center;gap:7px}.main{display:grid;grid-template-columns:minmax(0,1fr) 319px;gap:22px;align-items:start;padding-bottom:40px}article,aside,dialog{background:white;border-radius:20px;border:1px solid #e2e2ef;box-shadow:0 4px 14px #26224d04}article{padding:28px 32px}aside{padding:23px}.tag{color:var(--p);font-weight:650;font-size:15px}.level{padding:4px 10px;border-radius:20px;font-size:13px;font-weight:600;background:#e0f6ef;color:#10654b}.l1{background:#fff1d6;color:#854808}.l2{background:#ffe7eb;color:#ad2f4b}.flag{font-size:14px;color:var(--mut);border:0;padding:7px}.marked{color:#904b00;background:#fff3d8}h2{font-size:23px;line-height:1.4;letter-spacing:-.48px;margin:22px 0;font-weight:650}h3{margin:0;font-size:18px}.opt{width:100%;text-align:left;justify-content:flex-start;padding:13px 15px;margin-bottom:11px;gap:14px;line-height:1.45;font-weight:450;min-height:66px;border-radius:13px}.opt b{display:grid;place-items:center;font-size:15px;background:#f2f2f8;border-radius:9px;min-width:34px;height:34px;color:#555472}.opt.sel{box-shadow:inset 0 0 0 1px var(--p);border-color:var(--p);background:#f4f1ff}.sel b,.primary,.grid button.current{color:white;background:var(--p);border-color:var(--p)}.primary:hover:not(:disabled){background:#5033b4;color:white}.foot{border-top:1px solid #eeeefa;margin-top:17px;padding-top:20px}.foot span{font-size:15px;color:var(--mut)}.track{margin:14px 0 8px;background:#eeedf7;height:7px;border-radius:10px;overflow:hidden}.track div{height:100%;background:var(--p)}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:21px 0}.grid button{position:relative;border-radius:10px;padding:0;aspect-ratio:1;font-size:15px;background:#fafafe}.grid .ans{background:#ede8ff;border-color:#dcd2ff;color:#4c32ab}.grid .pin:after{content:'';width:9px;height:9px;background:#f5a129;box-shadow:0 0 0 2px white;border-radius:50%;position:absolute;right:1px;top:1px}.leg{display:flex;gap:13px;font-size:13px;color:#626179;align-items:center;flex-wrap:wrap}.leg i{display:inline-block;vertical-align:middle;width:10px;height:10px;border-radius:3px;background:#cbbdff;margin-right:5px}.wide{width:100%;margin-top:20px}.end{border-color:#cfc7f4;color:#5539b8}.save{text-align:center;margin-top:13px;font-size:13px;color:var(--mut)}dialog{width:min(420px,92vw);padding:26px;color:inherit}dialog::backdrop{background:#22203e80;backdrop-filter:blur(6px)}.good,.bad,.explain{background:#e9f8f2;color:#12654e;padding:15px;border-radius:12px;margin:12px 0}.bad{background:#fff0ec;color:#9c372b}.explain{background:#f4f3fc;color:#383757}.score{font-size:44px;color:var(--p);letter-spacing:-1px}details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}summary::marker{color:var(--p)}.res p{margin:10px 0}.res .bar{flex-wrap:wrap}.res button{font-size:14px}.sel svg{margin-left:auto}
+@media(max-width:880px){.main{grid-template-columns:1fr}aside{padding:22px}.grid{grid-template-columns:repeat(10,1fr)}.hero svg{width:47%}}@media(max-width:620px){.course{display:none}.logo{font-size:17px}.wrap{width:94%}header .wrap{height:60px}.hero{margin:14px 0;padding:17px}.hero svg{opacity:.55;width:37%;height:72%}.meta{gap:12px;font-size:13px}.k{font-size:11px}.grid{grid-template-columns:repeat(5,1fr)}article{padding:18px 15px}h2{font-size:20px;margin:17px 0}.opt{font-size:16px;padding:10px;gap:9px}.foot button{font-size:14px;padding:10px}.row{gap:8px}.tag,.flag{font-size:13px}.flag{padding:5px}.top{flex-wrap:wrap}.main{gap:14px}.grid button{aspect-ratio:auto;height:44px}.foot span{font-size:13px}}
+
+.questions{min-width:0;display:grid;gap:20px}
+article{scroll-margin-top:16px;overflow-wrap:anywhere}
+.top,.top .row{flex-wrap:wrap;gap:8px}
+.opt:disabled{opacity:1}
+.opt.right{border-color:#208664;background:#effbf5}
+.opt.wrong{border-color:#cf4c60;background:#fff4f4}
+.right b{background:#176947;color:white}
+.wrong b{background:#b22d48;color:white}
+.review{border-top:1px solid var(--line);padding-top:15px;margin-top:10px}
+.review p{margin:8px 0 0}
+.back{color:var(--p);text-decoration:none}
+@media(min-width:881px){aside{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;grid-column:2;grid-row:1}}
+@media(max-width:880px){aside{grid-row:1}.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){h1{font-size:27px}.hero svg{opacity:.35}}
+</style>
+<header><div class="wrap bar"><div class=row><svg width="36" height="40" viewBox="0 0 36 40"><path fill="#674add" d="M18 1 35 10V30L18 39 1 30V10Z"/><path fill="#b5a8ff" d="M18 1 35 10 18 20 1 10Z"/><path fill="#4a2db5" d="M18 20 35 10V30L18 39Z"/><path stroke="white" fill="none" stroke-width="1.4" d="M1 10 18 20 35 10M18 39V20M1 30 18 20 35 30M18 1V20"/></svg><a class="logo back" href="../index.html#computer-graphics">← CENG 477</a><span class=course>Computer Graphics</span></div><div class="clock row" id=clock></div></div></header>
+<main class=wrap><section class=hero><svg id=land viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"></svg><div class=k>SOFTWARE RASTERIZER</div><div><h1>HW2 Assessment</h1><div class="row meta" id=meta></div></div></section><div id=app class=main></div></main>
+<dialog id=modal></dialog>
+<script>
+const $=id=>document.getElementById(id),icons={timer:'M9 2h6M12 6a8 8 0 1 0 .01 0M12 10v4l3 1M18 7l2-2',pause:'M8 5v14M16 5v14',flag:'M5 21V4c5-5 9 5 15 0v11c-6 5-10-5-15 0',check:'M4 12l5 5L20 6',list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',goal:'M12 2a10 10 0 1 0 .01 0M12 7a5 5 0 1 0 .01 0M12 12h.1'}
+function icon(k){return '<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+let mesh='<defs><linearGradient id="fade"><stop stop-color="#eae8ff"/><stop offset="1" stop-color="#eae8ff" stop-opacity="0"/></linearGradient></defs>'
+function pt(i,j){let x=i*28+10*Math.sin(j*.82+i),y=j*13+128-105*Math.exp(-(((x-385-j*5)/95)**2))*Math.exp(-((j/7)**2))-48*Math.sin(x/75-j*.22)*Math.cos(j*.14)+3*Math.cos(i*5+j);return [x,y]}
+for(let j=0;j<17;j++)for(let i=-1;i<24;i++){let a=pt(i,j),b=pt(i+1,j),c=pt(i,j+1),d=pt(i+1,j+1);for(let tri of [[a,b,c],[c,b,d]])mesh+='<polygon points="'+tri.join(' ')+'" stroke="#7561d7" stroke-width=".85" fill="hsl(251 82% '+(84+9*Math.sin(i*1.2+j*.6)+3*Math.cos(tri[0][0]))+'%)"/>'}
+$('land').innerHTML=mesh+'<rect width="300" height="180" fill="url(#fade)"/>'
+const topics=['Pipeline & Data Management','Modeling & Viewing','Clipping & Culling','Line Rasterization','Triangle Rasterization']
+const raw=`
+01|Bir vertex’i object space’ten screen space’e taşımak için dönüşümleri hangi sırayla uygulamalısın?|Camera → Modeling → Projection → Viewport → Perspective Divide|Modeling → Camera → Projection → Perspective Divide → Viewport|Modeling → Projection → Camera → Perspective Divide → Viewport|Camera → Modeling → Viewport → Projection → Perspective Divide|Önce nesneyi dünyaya, sonra kameraya göre konumlandırırsın. Projection sonrası gerekiyorsa clipping yapılır. w’ya bölünce NDC’ye, viewport ile ekrana geçersin.
+12|İki instance aynı mesh’i kullanıyor. İlkine translation uygularken orijinal vertex’leri değiştirirsen ikinci instance nasıl etkilenir?|Hiçbir değişiklik olmaz.|Sadece vertex renkleri bozulur.|İkinci instance ilk dönüşümden de etkilenebilir.|Yalnızca perspective kamerada sorun çıkar.|İki instance aynı başlangıç verisini paylaşır. Her birinin dönüşümünü orijinal koordinatlardan başlat.
+01|JSON dosyasında üç kamera var. Her biri için görüntüyü nasıl üretmelisin?|İlk görüntüyü yeniden kullanırım.|Her kamera için ilgili dönüşümleri uygular ve görüntüyü sıfırdan oluştururum.|Yalnızca viewport matrisini değiştiririm.|Aynı camera matrisini üçüne de uygularım.|Kameraların konumu, yönü, çözünürlüğü ve projeksiyonu değişebilir. Her görüntü kendi temiz renk ve derinlik tamponuyla başlar.
+13|Aynı instance ve kamera için 10.000 üçgen işliyorsun. Hangi işlem gereksiz hesaplamayı azaltır?|Camera matrisini her üçgen için hesaplamak|Modeling matrisini her vertex için oluşturmak|Tüm kameralar için tek projection matrisi kullanmak|Sabit dönüşüm matrislerini önceden hesaplayıp tekrar kullanmak|Kamera ve instance değişmediği sürece bu matrisler de sabittir. Her vertex için yalnızca gerekli çarpımlar kalır.
+01|Sırasıyla scaling, translation ve rotation uygulanıyor. Sütun vektörleri için modeling matrisi hangisi?|S T R|R T S|R S T|T S R|R(T(S p)) = R T S p. Noktaya en yakın matris ilk uygulanır.
+12|Orijinden geçen (2, 3, 4) ekseni etrafında döneceksin. Change of basis yönteminde ne yaparsın?|Ekseni normalize etmeden matrisin ilk satırına yazarım.|Yalnız Rz uygularım.|Ekseni normalize eder, sağ elli ortonormal bazda x ekseni yapar ve Mᵀ Rₓ M uygularım.|Bileşenleri Euler açıları olarak yorumlarım.|M’nin satırları yeni bazın eksenleridir. M ile yeni baza geçilir. Ortonormal olduğundan Mᵀ ile geri dönülür.
+11|Gaze = (0, 0, −2) ve up = (0, 1, 1). Kameranın ortonormal eksenlerini nasıl kurarsın?|Gaze ve up’ı doğrudan kullanırım.|g = normalize(gaze), u = normalize(g × up), v = u × g, w = −g|Sadece up’ı normalize ederim.|g = gaze, u = g × up, v = up, w = g|Up ile gaze dik olmayabilir. İkinci cross product gerçek yukarı eksenini verir. Bu örnekte u, v, w standart x, y, z eksenleridir.
+12|Camera space’te P = (4, 2, −8, 1). Perspective matrisinin son satırı (0, 0, −1, 0) ise yeni w kaçtır?|−8|1|8|0.125|Son satır ile P’nin noktasal çarpımı −z = −(−8) = 8 verir.
+11|Clip koordinatları (2, −1, 3, 4). Divide ve 800 × 600 viewport sonrasında piksel merkezleri tam sayıysa ekran koordinatları nedir?|(600, 225)|(599.5, 224.5)|(399.5, 299.5)|(199.5, 374.5)|NDC = (0.5, −0.25, 0.75). x = 400 × 0.5 + 399.5, y = 300 × (−0.25) + 299.5.
+23|P noktasını Projection × Camera × Model ile çarptın. Wireframe için homogeneous clipping yapacaksın. Sıradaki işlem hangisi?|Önce w’ya bölmek|Viewport uygulayıp kesmek|w’yu 1 yapmak|Clip space’te −w ≤ x, y, z ≤ w koşullarını sınamak|Homogeneous clipping, perspective divide öncesinde yapılır. Kesişim hesabında w da çizgi boyunca değişebilir.
+02|HW2’de hangi geometri için clipping zorunlu?|Her iki modda polygon clipping|Yalnız solid|Yalnız wireframe kenarları|Yalnız culling açıkken|Ödev solid mesh’lerin görüş hacminde olduğunu varsaymana izin veriyor. Culling ayrı bir karardır.
+10|Clip space’te A = (−8, 0, 0, 4) ve B = (−6, 1, 0, 4). Bu kenar için ne yaparsın?|İki uç da sol düzlemin dışında. Kenarı elerim.|Yalnız bir ucu keserim.|İki ucu da sol düzleme taşırım.|Divide sonrası mutlaka çizerim.|İki uçta da x + w negatif. Doğrusal bir fonksiyon arada pozitif olamaz.
+21|A = (−6, 0, 0, 2) ve B = (2, 0, 0, 4). Sol düzlem için F = x + w. Kesişim türü ve t nedir?|Leaving, t = 0.4|Entering, t = 0.4|Entering, t = 0.6|Leaving, t = 0.6|F(A) = −4, F(B) = 6. Negatiften pozitife geçtiğin için giriş var. t = −4 / (−4 − 6) = 0.4.
+23|Kenar rengi A’da (200, 0, 0), B’de (0, 0, 200). A’dan B’ye t = 0.25 noktasında kesilirse yeni ucun doğrusal rengi nedir?|(200, 0, 0)|(100, 0, 100)|(50, 0, 150)|(150, 0, 50)|A’nın payı 0.75, B’nin payı 0.25. Kırmızı 150, mavi 50 olur.
+20|Perspective kamerada culling açık. A = (0, 0, −5), B = (0, 1, −5), C = (1, 0, −5) camera space’te. N = (B − A) × (C − A), V = −A için kararın ne?|N · V = −5, üçgeni ele.|N · V = −5, üçgeni çiz.|N · V = 5, üçgeni ele.|Eye verilmeden karar verilemez.|Camera space’te eye orijindedir. N = (0, 0, −1), V = (0, 0, 5). Normal kameradan uzağa bakıyor.
+02|Wireframe üçgeni rasterize eden fonksiyonun asıl görevi ne?|Bounding box içini doldurmak|Yalnız üç vertex’i boyamak|Üç kenarı ayrı ayrı line rasterization ile çizmek|Üçgenin içini barycentric koordinatlarla taramak|Wireframe’de amaç görünür kenarlardaki piksel merkezlerini seçmektir.
+11|A = (2, 10) noktasından B = (5, 2) noktasına ilerliyorsun. Hangi eksen ve adaylar doğru?|X-major, E ve NE|Y-major, S ve SE|X-major, E ve SE|Y-major, N ve NE|Δx = 3, Δy = −8. Her adımda aşağı, gerektiğinde sağa gidilir.
+13|Soldan sağa 0 < m ≤ 1 eğimle ilerliyorsun. Mevcut piksel (5, 3). İki adayın midpoint’i nerede?|(5.5, 3.5)|(5.5, 4)|(6, 4)|(6, 3.5)|E = (6, 3) ve NE = (6, 4). İkisinin x değeri aynı, y ortalaması 3.5.
+20|A = (2, 3) ve B = (8, 7). Slayt 13’teki tam sayılı Midpoint yönteminde ilk karar değeri ve hareket nedir?|d₀ = −2, NE|d₀ = 2, E|d₀ = −1, NE|d₀ = 4, E|Δx = 6 ve Δy = 4. d₀ = 6 − 2 × 4 = −2. Midpoint doğrunun altında, üst aday daha yakın.
+22|Tam sayılı Midpoint yönteminde Δx = 10, Δy = 4, d = −4. Mevcut piksel (3, 2) ise bir sonraki piksel ve d nedir?|(4, 2), d = −12|(4, 3), d = 2|(4, 3), d = 8|(4, 2), d = 8|Negatif değer NE’yi seçtirir. Yeni d = −4 + 2(10 − 4) = 8.
+21|A = (0, 0) ile B = (8, 3) arasında (2, 1), (3, 1), (4, 1) piksellerini seçtin. Rengi neden x üzerinden hesaplarsın?|Y negatif olabileceği için|X her adımda ilerlerken y sabit kalabildiği için|Y üzerinden interpolation her zaman imkânsız olduğu için|X kullanınca renk hesabı gerekmediği için|x/8 üç farklı değer verir. y/3 üçünde de aynı kalır. İşlem maliyetini düşüren ayrı fikir, sabit renk artışını önceden hesaplamaktır.
+13|A = (100, 200), B = (500, 300), C = (250, 600). Solid üçgenin en dar eksen hizalı bounding box’ı hangisi?|Ekranın tamamı|x ∈ [100, 600], y ∈ [200, 500]|Sadece üç kenar|x ∈ [100, 500], y ∈ [200, 600]|Her eksenin minimum ve maksimumunu ayrı bul. Kutuda olmak üçgenin içinde olmayı garanti etmez.
+10|P için α = 0.6, β = 0.5, γ = −0.1 buldun. Ne yapmalısın?|Bir ağırlık negatif olduğu için P’yi ele.|Toplam 1 olduğu için boya.|Negatif değerin mutlak değerini al.|Ağırlıkları yeniden normalize et.|Dış noktaların da ağırlıkları toplamı 1 olabilir. İçeride veya kenarda olmak için üçü de sıfır veya pozitif olmalı.
+22|Köşe renkleri (200, 0, 0), (0, 200, 0), (0, 0, 200). Ağırlıklar sırayla 0.5, 0.3 ve 0.2. P’nin rengi nedir?|(100, 40, 60)|(60, 100, 40)|(100, 60, 40)|(66, 66, 66)|Her renk kendi ağırlığı ile çarpılır ve toplanır. Kırmızı 100, yeşil 60, mavi 40.
+21|Culling kapalıyken bazı solid üçgenlerde vertex sırasını ters çevirince iç pikseller kayboluyor. En olası hata hangisi?|Bounding box kullanmak|Edge function değerlerinin her zaman pozitif olmasını beklemek|RGB değerlerini interpolate etmek|Her piksel için üç kenarı test etmek|Winding değişince ham kenar işaretleri ters döner. Tutarlı yönlü kenarları karşı köşenin değeriyle normalize edince pay ve payda birlikte işaret değiştirir.
+`
+const Q=raw.trim().split('\n').map((r,i)=>{let [k,q,a,b,c,d,e]=r.split('|');return {q,opts:[a,b,c,d],ans:+k[1],l:+k[0],e,t:[4,10,15,21,25].findIndex(x=>i<x)}})
+const KEY='c477.hw2.quiz.v1',set=Q.map((_,i)=>i),abc='ABCD'
+function init(ids=set){return {ids,i:0,a:{},f:{},done:false,sec:0}}
+let s=init(),saved=true,modal=$('modal'),app=$('app')
+try{s=JSON.parse(localStorage.getItem(KEY))||s}catch{}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{saved=false}}
+function time(){return [Math.floor(s.sec/60),s.sec%60].map(v=>String(v).padStart(2,'0')).join(':')}
+function tick(){if(!s.done&&!modal.open&&!document.hidden){s.sec++;$('tm').textContent=time();if(!(s.sec%5))save()}}
+setInterval(tick,1000);addEventListener('pagehide',save)
+let id=()=>s.ids[s.i],has=i=>s.a[i]!=null,ok=i=>s.a[i]===Q[i].ans,flag=i=>!!s.f[i],miss=i=>!ok(i)||flag(i)
+const button=(l,a,c='',ex='')=>'<button class="'+c+'" onclick="'+a+'" '+ex+'>'+l+'</button>'
+
+function go(k){
+  s.i=k
+  if(s.done){draw();window.scrollTo(0,0);return}
+  $('q'+s.ids[k]).scrollIntoView()
+}
+function choose(i,n){
+  if(s.done)return
+  s.a[i]=s.a[i]===n?null:n
+  $('q'+i).querySelectorAll('.opt').forEach((el,j)=>{
+    const selected=s.a[i]===j
+    el.classList.toggle('sel',selected)
+    el.setAttribute('aria-pressed',selected)
+  })
+  update()
+}
+function toggle(i){
+  s.f[i]=!flag(i)
+  const el=$('q'+i).querySelector('.flag')
+  el.classList.toggle('marked',flag(i))
+  el.setAttribute('aria-pressed',flag(i))
+  update()
+}
+function start(ids=set){s=init(ids);draw();window.scrollTo(0,0)}
+function ask(type){
+let blank=s.ids.filter(i=>!has(i)).length
+let end=type===1,reset=type===2
+modal.innerHTML='<h3>'+(end?'Denemeyi bitir?':reset?'Baştan başla?':'Süre durduruldu')+'</h3><p>'+(end?(blank?blank+' boş soru puan almayacak. ':'Tüm soruları yanıtladın. ')+'Sonuçlarda açıklamaları ve işaretlerini görebilirsin.':reset?'Bu denemenin yanıtları ve süresi sıfırlanacak.':'Devam ettiğinde sayaç yeniden çalışacak.')+'</p><div class=bar>'+button('Devam et','modal.close()')+(end||reset?button(end?'Sonuçları gör':'Sıfırla',end?'modal.close();s.done=true;go(0)':'modal.close();start()','primary'):'')+'</div>';modal.showModal()}
+const track=(v,n)=>'<div class=track><div style="width:'+v/n*100+'%"></div></div>'
+function draw(){
+save()
+let n=s.ids.length,i=id(),q=Q[i],a=s.ids.filter(has).length,f=s.ids.filter(flag).length,score=s.ids.filter(ok).length
+$('clock').innerHTML=icon('timer')+'<span id=tm>'+time()+'</span>'+(!s.done?button(icon('pause'),'ask(0)','','aria-label="Süreyi durdur"'):'')
+$('meta').innerHTML='<span>'+icon('list')+n+' soru</span><span>'+icon('layers')+new Set(s.ids.map(j=>Q[j].t)).size+' bölüm</span><span>'+icon('goal')+'Hedef '+Math.ceil(n*.88)+'/'+n+'</span>'
+document.querySelector('h1').textContent=s.done?'Deneme sonucu':n===25?'HW2 Assessment':'Tekrar turu'
+
+app.innerHTML='<section class="questions">'+s.ids.map(card).join('')+
+  (s.done?button('Sonuca dön','window.scrollTo(0,0)'):button('Denemeyi bitir','ask(1)','primary'))+'</section>'+
+  (s.done?summary(n,score,a):'<aside id="map"></aside>')
+if(!s.done)update()
+}
+function card(i,k){
+  const q=Q[i]
+  const marker=s.done?(flag(i)?'<span class="flag marked">İşaretli</span>':''):
+    button(icon('flag')+'Emin değilim','toggle('+i+')','flag '+(flag(i)?'marked':''),'aria-pressed="'+flag(i)+'"')
+  const choices=q.opts.map((v,j)=>{
+    const selected=s.a[i]===j
+    const style=s.done?(j===q.ans?'right':selected?'wrong':''):(selected?'sel':'')
+    return button('<b>'+abc[j]+'</b><span>'+v+'</span>',s.done?'':'choose('+i+','+j+')','opt '+style,
+      s.done?'disabled':'aria-pressed="'+selected+'"')
+  }).join('')
+  const review=s.done?'<div class="review"><strong class="'+(ok(i)?'good':'bad')+'">'+
+    (ok(i)?'Doğru · '+abc[q.ans]:(has(i)?'Yanıtın '+abc[s.a[i]]:'Boş')+' · Doğru cevap '+abc[q.ans])+
+    '</strong><p>'+q.e+'</p></div>':''
+  return '<article id="q'+i+'"><div class="bar top"><div class=row><strong>Soru '+(k+1)+
+    '</strong><span class=tag>'+topics[q.t]+'</span><span class="level l'+q.l+'">'+
+    ['Kolay','Orta','Zor'][q.l]+'</span></div>'+marker+'</div><h2>'+q.q+'</h2>'+choices+review+'</article>'
+}
+function update(){
+  save()
+  const n=s.ids.length,a=s.ids.filter(has).length,f=s.ids.filter(flag).length
+  $('map').innerHTML='<div class=bar><h3>Soru haritası</h3><span class=tag>'+a+' / '+n+'</span></div>'+track(a,n)+'<small>'+a+' yanıtlandı · '+f+' işaretli</small><div class=grid>'+s.ids.map((j,k)=>button(k+1,'go('+k+')',(has(j)?'ans ':'')+(flag(j)?'pin':''),'aria-label="Soru '+(k+1)+(has(j)?', yanıtlandı':', boş')+(flag(j)?', işaretli':'')+'" ')).join('')+'</div><div class=leg><span><i></i>Yanıtlandı</span><span><i style="background:#f5a129"></i>İşaretli</span><span><i style="background:#e2e1ed"></i>Boş</span></div>'+button('Denemeyi bitir','ask(1)','wide end')+'<div class=save>'+(saved?'Bu tarayıcıda otomatik kaydedilir':'Tarayıcı kaydı kapalı')+'</div>'+button('Sıfırla','ask(2)','flag wide','style="margin-top:4px"')+''
+}
+function summary(n,score,a){
+  const wrong=s.ids.filter(miss)
+  return '<aside class=res style="grid-row:1"><h3>Doğru sayısı</h3><strong class=score>'+score+' / '+n+'</strong><p>'+ (score>=Math.ceil(.88*n)?'Hedefe ulaştın.':'Hedefe '+(Math.ceil(.88*n)-score)+' doğru kaldı.')+'</p><p class=mut>'+(a-score)+' yanlış · '+(n-a)+' boş · '+s.ids.filter(flag).length+' işaretli</p>'+topics.map((v,i)=>{let ids=s.ids.filter(j=>Q[j].t===i),c=ids.filter(ok).length;return ids.length?'<div class="bar mut" style="margin-top:18px">'+v+'<b>'+c+'/'+ids.length+'</b></div>'+track(c,ids.length):''}).join('')+(wrong.length?button('Tekrar çöz ('+wrong.length+')','start(s.ids.filter(miss))','primary wide')+'<p class=mut>Yanlışlar, boşlar ve işaretliler</p>':'')+button('Tümünü yeniden çöz','start()','wide')+'</aside>'
+}
+draw()
+</script></html>

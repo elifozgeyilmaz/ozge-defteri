@@ -23,10 +23,24 @@ async function loadHome() {
     heading.textContent = category.name;
     section.appendChild(heading);
 
-    const list = document.createElement("ul");
-    list.className = "list";
-    fillList(list, category.items);
-    section.appendChild(list);
+    const groups = new Map();
+    for (const item of category.items || []) {
+      const name = item.group || "";
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push(item);
+    }
+    if (!groups.size) groups.set("", []);
+    for (const [name, items] of groups) {
+      if (name) {
+        const subheading = document.createElement("h3");
+        subheading.textContent = name;
+        section.appendChild(subheading);
+      }
+      const list = document.createElement("ul");
+      list.className = "list";
+      fillList(list, items);
+      section.appendChild(list);
+    }
 
     categories.appendChild(section);
   }

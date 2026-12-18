@@ -24,7 +24,9 @@
         { "title": "Merhaba dünya: bu site neden var?", "file": "blog/merhaba-dunya.md", "date": "2026-12-06", "type": "note" }
       ]
     },
-    { "name": "Computer Graphics", "slug": "computer-graphics", "items": [] },
+    { "name": "Computer Graphics", "slug": "computer-graphics", "items": [
+      { "group": "HW2", "title": "HW2 Assessment", "file": "lessons/hw2-assessment.html", "date": "2026-12-18", "type": "lesson" }
+    ] },
     {
       "name": "Java, Kotlin ve JavaFX",
       "slug": "java-kotlin-javafx",
